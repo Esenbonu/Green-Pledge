@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GreenPledge - Your Eco Journey</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/animate.css@4.1.1/animate.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;700&display=swap');
+    
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --secondary: #f59e0b;
+      --accent: #34d399;
+      --background: #f0fdf4;
+      --text: #1f2937;
+      --text-light: #6b7280;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(31, 38, 135, 0.1);
+    }
+
+    .card-3d {
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
+    }
+
+    .card-3d:hover {
+      transform: perspective(1000px) rotateX(5deg) rotateY(-5deg);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+      color: #1f2937 !important;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.3s ease;
+    }
+
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .nav-link:hover {
+      color: #10b981 !important;
+    }
+
+    .glow-btn {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .glow-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transition: left 0.5s ease;
+      z-index: -1;
+    }
+
+    .glow-btn:hover::before {
+      left: 100%;
+    }
+
+    .social-icon {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.2);
+      color: var(--primary);
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .staggered {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .staggered.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .gradient-icon {
+      background: linear-gradient(45deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      transition: background-color 0.3s ease;
+    }
+
+    .photo-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .photo-modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .photo-content {
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .photo-modal.active .photo-content {
+      transform: scale(1);
+    }
+
+    .nav-logo-text {
+      color: #1f2937 !important;
+    }
+
+    .nav-icon {
+      color: #10b981 !important;
+    }
+
+    .nav-button {
+      color: #1f2937 !important;
+    }
+
+    .nav-button.bg-emerald-600\/90 {
+      background-color: #10b981 !important;
+      color: white !important;
+    }
+
+    .nav-button.bg-emerald-600\/90:hover {
+      background-color: #059669 !important;
+    }
+
+    nav.scrolled {
+      /* Only apply glassmorphism, no text color changes */
+    }
+
+    .badge-icon {
+      width: 20px;
+      height: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <!-- Edit Profile Modal -->
+  <div id="edit-profile-modal" class="photo-modal">
+    <div class="photo-content w-full max-w-md p-4">
+      <div class="glassmorphism rounded-2xl overflow-hidden">
+        <div class="p-8">
+          <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">Edit Profile</h1>
+            <button id="close-edit-modal" class="text-gray-500 hover:text-gray-700 transition-colors">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label for="edit-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+              <input 
+                type="text" 
+                id="edit-name" 
+                required
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="Your Name"
+              >
+            </div>
+            <div>
+              <label for="edit-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input 
+                type="email" 
+                id="edit-email" 
+                required
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="your@email.com"
+              >
+            </div>
+            <div class="flex space-x-4">
+              <button 
+                id="save-profile" 
+                class="w-full glow-btn px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg font-medium transition-all hover:scale-[1.02]"
+              >
+                Save Changes
+              </button>
+              <button 
+                id="cancel-edit" 
+                class="w-full glow-btn px-6 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Upload Modal -->
+  <div id="photo-modal" class="photo-modal">
+    <div class="photo-content w-full max-w-md p-4">
+      <div class="glassmorphism rounded-2xl overflow-hidden">
+        <div class="p-8">
+          <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-gray-800">Upload Proof</h1>
+            <button id="close-photo-modal" class="text-gray-500 hover:text-gray-700 transition-colors">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div class="space-y-4">
+            <div>
+              <label for="photo-upload" class="block text-sm font-medium text-gray-700 mb-1">Upload a photo of your challenge completion</label>
+              <input 
+                type="file" 
+                id="photo-upload" 
+                accept="image/*" 
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              >
+            </div>
+            <div id="photo-preview" class="hidden mt-4">
+              <img id="preview-image" src="" alt="Photo preview" class="w-full h-48 object-cover rounded-lg">
+            </div>
+            <button 
+              id="confirm-photo" 
+              class="w-full glow-btn px-6 py-3 bg-gradient-to-r from-green-500 to-green-600 text-white rounded-lg font-medium transition-all hover:scale-[1.02] mt-6"
+              disabled
+            >
+              Confirm Upload
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between h-20">
+        <div class="flex items-center">
+          <i class="fas fa-leaf text-2xl text-emerald-300 mr-2 nav-icon"></i>
+          <span class="text-xl font-bold text-white nav-logo-text">GreenPledge</span>
+        </div>
+        
+        <button id="mobile-menu-toggle" class="md:hidden text-white nav-button">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html#hero" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="hero">Home</a>
+          <a href="index.html#challenges-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="challenges-section">Challenges</a>
+          <a href="index.html#facts-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="facts-section">Facts</a>
+          <a href="index.html#community-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="community-section">Community</a>
+          <a href="index.html#rewards-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="rewards-section">Rewards</a>
+          <a href="#" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="about">About</a>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-3">
+          <div id="user-stats" class="hidden text-white text-sm mr-3">
+            <span id="nav-user-name"></span>
+          </div>
+          <button id="logout-button" class="px-5 py-2 bg-emerald-600/90 text-white rounded-full font-medium hover:bg-emerald-700 transition nav-button">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="md:hidden mobile-menu fixed top-0 right-0 h-full w-64 glassmorphism p-6 transform translate-x-full transition-transform duration-300">
+        <button id="mobile-menu-close" class="text-white mb-6 nav-button">
+          <i class="fas fa-times text-2xl"></i>
+        </button>
+        <div class="flex flex-col space-y-4">
+          <a href="index.html#hero" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="hero">Home</a>
+          <a href="index.html#challenges-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="challenges-section">Challenges</a>
+          <a href="index.html#facts-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="facts-section">Facts</a>
+          <a href="index.html#community-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="community-section">Community</a>
+          <a href="index.html#rewards-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="rewards-section">Rewards</a>
+          <a href="#" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="about">About</a>
+          <div id="mobile-user-stats" class="hidden text-white text-sm mb-2">
+            <span id="mobile-nav-user-name" class="block mb-1"></span>
+          </div>
+          <button id="mobile-logout-button" class="px-5 py-2 bg-emerald-600/90 text-white rounded-full font-medium hover:bg-emerald-700 transition nav-button">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container max-w-7xl mx-auto px-6 pb-20 pt-32">
+    <!-- User Profile Section -->
+    <div class="glassmorphism card-3d rounded-2xl overflow-hidden mb-8 fade-in">
+      <div class="p-6 flex flex-col md:flex-row items-center">
+        <div class="w-24 h-24 rounded-full bg-green-100 flex items-center justify-center mb-4 md:mb-0 md:mr-6">
+          <i class="fas fa-user text-3xl text-green-600 gradient-icon"></i>
+        </div>
+        
+        <div class="flex-1 text-center md:text-left">
+          <h2 class="text-2xl font-bold text-gray-800" id="profile-name">Loading...</h2>
+          <p class="text-gray-600" id="profile-email">user@example.com</p>
+          <div class="flex items-center justify-center md:justify-start mt-2">
+            <div class="w-3 h-3 rounded-full bg-green-500 mr-2"></div>
+            <span class="text-sm text-gray-600">Active member since <span id="member-since">2023</span></span>
+          </div>
+        </div>
+        
+        <div class="flex flex-col space-y-2 mt-4 md:mt-0">
+          <button id="edit-profile" class="glow-btn px-6 py-2 border border-green-500 text-green-600 rounded-lg hover:bg-green-50 transition">
+            Edit Profile
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Stats Overview -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+      <div class="glassmorphism card-3d rounded-xl p-6 staggered">
+        <div class="flex items-center">
+          <div class="p-3 rounded-full bg-green-100 text-green-600 mr-4">
+            <i class="fas fa-calendar-check gradient-icon"></i>
+          </div>
+          <div>
+            <div class="text-gray-500 text-sm">Days Active</div>
+            <div class="text-2xl font-bold" id="days-active">0</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="glassmorphism card-3d rounded-xl p-6 staggered" style="transition-delay: 0.2s;">
+        <div class="flex items-center">
+          <div class="p-3 rounded-full bg-amber-100 text-amber-600 mr-4">
+            <i class="fas fa-trophy gradient-icon"></i>
+          </div>
+          <div>
+            <div class="text-gray-500 text-sm">Challenges Completed</div>
+            <div class="text-2xl font-bold" id="challenges-completed">0</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="glassmorphism card-3d rounded-xl p-6 staggered" style="transition-delay: 0.4s;">
+        <div class="flex items-center">
+          <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
+            <i class="fas fa-leaf gradient-icon"></i>
+          </div>
+          <div>
+            <div class="text-gray-500 text-sm">CO₂ Reduced</div>
+            <div class="text-2xl font-bold" id="co2-reduced">0 kg</div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="glassmorphism card-3d rounded-xl p-6 staggered" style="transition-delay: 0.6s;">
+        <div class="flex items-center">
+          <div class="p-3 rounded-full bg-purple-100 text-purple-600 mr-4">
+            <i class="fas fa-star gradient-icon"></i>
+          </div>
+          <div>
+            <div class="text-gray-500 text-sm">XP Earned</div>
+            <div class="text-2xl font-bold" id="xp-earned">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Saved Challenges -->
+    <div class="glassmorphism card-3d rounded-2xl overflow-hidden mb-8 fade-in">
+      <div class="p-6">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-xl font-bold text-gray-800">
+            <i class="fas fa-bookmark mr-2 text-green-600 gradient-icon"></i> Saved Challenges
+          </h2>
+          <button id="new-challenge-btn" class="glow-btn px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+            <i class="fas fa-plus mr-2"></i> New Challenge
+          </button>
+        </div>
+        
+        <div id="saved-challenges-list" class="space-y-4">
+          <div class="text-center py-8 text-gray-500" id="no-challenges-message">
+            You haven't saved any challenges yet. Click "New Challenge" to get started!
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Daily Challenge -->
+    <div class="glassmorphism card-3d rounded-2xl overflow-hidden mb-8 fade-in">
+      <div class="p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">
+          <i class="fas fa-bullseye mr-2 text-amber-600 gradient-icon"></i> Today's Challenge
+        </h2>
+        
+        <div class="bg-white rounded-lg p-6 mb-4">
+          <p class="text-lg text-gray-700 mb-4" id="daily-challenge-text">Loading today's challenge...</p>
+          <div class="flex flex-wrap gap-4">
+            <button id="accept-challenge" class="glow-btn px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+              <i class="fas fa-check mr-2"></i> I Did This!
+            </button>
+            <button id="save-challenge" class="glow-btn px-6 py-2 border border-green-600 text-green-600 rounded-lg hover:bg-green-50 transition">
+              <i class="fas fa-bookmark mr-2"></i> Save for Later
+            </button>
+            <button id="new-daily-challenge" class="glow-btn px-6 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition">
+              <i class="fas fa-sync-alt mr-2"></i> New Challenge
+            </button>
+          </div>
+        </div>
+        
+        <div class="bg-green-50 rounded-lg p-4">
+          <h3 class="font-semibold text-green-800 mb-2">
+            <i class="fas fa-lightbulb mr-2 gradient-icon"></i> Why This Matters
+          </h3>
+          <p class="text-green-700" id="challenge-impact-text">
+            Loading impact information...
+          </p>
+        </div>
+      </div>
+    </div>
+    
+    <!-- My Community Comments -->
+    <div class="glassmorphism card-3d rounded-2xl overflow-hidden mb-8 fade-in">
+      <div class="p-6">
+        <div class="flex justify-between items-center mb-6">
+          <h2 class="text-xl font-bold text-gray-800">
+            <i class="fas fa-comments mr-2 text-blue-600 gradient-icon"></i> My Community Comments
+          </h2>
+          <button id="new-comment-btn" class="glow-btn px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+            <i class="fas fa-plus mr-2"></i> Add Comment
+          </button>
+        </div>
+        
+        <!-- Comment Form (Initially Hidden) -->
+        <div id="comment-form-container" class="hidden mb-6">
+          <div id="comment-form" class="space-y-4">
+            <div>
+              <textarea 
+                id="comment-text" 
+                rows="4" 
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="Share your thoughts about GreenPledge with the community..."
+                required
+              ></textarea>
+            </div>
+            <div class="flex space-x-4">
+              <button 
+                id="submit-comment"
+                class="glow-btn px-6 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition"
+              >
+                <i class="fas fa-paper-plane mr-2"></i> Post Comment
+              </button>
+              <button 
+                id="cancel-comment"
+                class="glow-btn px-6 py-2 border border-gray-300 text-gray-600 rounded-lg hover:bg-gray-50 transition"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Comments List -->
+        <div id="comments-list" class="space-y-4">
+          <div class="text-center py-8 text-gray-500" id="no-comments-message">
+            You haven't posted any comments yet. Click "Add Comment" to share your thoughts!
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white/80 py-12 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div class="fade-in">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">GreenPledge</h3>
+          <p class="text-gray-600 mb-4">Making sustainability simple, one day at a time.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="social-icon text-gray-600"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon text-gray-600"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon text-gray-600"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+        <div class="fade-in">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Resources</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Eco Tips</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Challenge Archive</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Carbon Calculator</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Educational Materials</a></li>
+          </ul>
+        </div>
+        <div class="fade-in">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">About</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Our Mission</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">The Team</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Partners</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Press</a></li>
+          </ul>
+        </div>
+        <div class="fade-in">
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Get Updates</h3>
+          <p class="text-gray-600 mb-4">Join our newsletter for weekly eco-tips</p>
+          <div class="flex">
+            <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg border border-r-0 border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent w-full">
+            <button class="px-4 py-2 bg-green-600 text-white rounded-r-lg hover:bg-green-700 transition-colors">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 GreenPledge. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Privacy Jurisdiction</a>
+          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Terms of Service</a>
+          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module">
+    import {
+      saveUser,
+      getUser,
+      updateUser,
+      clearUser,
+      saveSavedChallenges,
+      getSavedChallenges,
+      saveComments,
+      getComments,
+      saveCompletedChallenges,
+      getCompletedChallenges,
+      saveXP,
+      getXP,
+      savePhotos,
+      getPhotos,
+      getRandomChallenge
+    } from './dataManager.js';
+
+    // App State
+    const state = {
+      currentUser: null,
+      savedChallenges: [],
+      comments: [],
+      completedChallenges: 0,
+      xp: 0,
+      memberSince: new Date().getFullYear(),
+      currentChallengeIndex: null
+    };
+
+    // DOM Elements
+    const logoutButton = document.getElementById('logout-button');
+    const mobileLogoutButton = document.getElementById('mobile-logout-button');
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const newChallengeBtn = document.getElementById('new-challenge-btn');
+    const savedChallengesList = document.getElementById('saved-challenges-list');
+    const noChallengesMessage = document.getElementById('no-challenges-message');
+    const dailyChallengeText = document.getElementById('daily-challenge-text');
+    const acceptChallengeBtn = document.getElementById('accept-challenge');
+    const saveChallengeBtn = document.getElementById('save-challenge');
+    const newDailyChallengeBtn = document.getElementById('new-daily-challenge');
+    const challengeImpactText = document.getElementById('challenge-impact-text');
+    const profileName = document.getElementById('profile-name');
+    const profileEmail = document.getElementById('profile-email');
+    const memberSince = document.getElementById('member-since');
+    const daysActive = document.getElementById('days-active');
+    const challengesCompleted = document.getElementById('challenges-completed');
+    const co2Reduced = document.getElementById('co2-reduced');
+    const xpEarned = document.getElementById('xp-earned');
+    const editProfileBtn = document.getElementById('edit-profile');
+    const editProfileModal = document.getElementById('edit-profile-modal');
+    const closeEditModal = document.getElementById('close-edit-modal');
+    const cancelEditBtn = document.getElementById('cancel-edit');
+    const saveProfileBtn = document.getElementById('save-profile');
+    const editNameInput = document.getElementById('edit-name');
+    const editEmailInput = document.getElementById('edit-email');
+    const newCommentBtn = document.getElementById('new-comment-btn');
+    const commentFormContainer = document.getElementById('comment-form-container');
+    const submitCommentBtn = document.getElementById('submit-comment');
+    const cancelComment = document.getElementById('cancel-comment');
+    const commentsList = document.getElementById('comments-list');
+    const noCommentsMessage = document.getElementById('no-comments-message');
+    const nav = document.querySelector('nav');
+    const photoModal = document.getElementById('photo-modal');
+    const closePhotoModal = document.getElementById('close-photo-modal');
+    const photoUpload = document.getElementById('photo-upload');
+    const photoPreview = document.getElementById('photo-preview');
+    const previewImage = document.getElementById('preview-image');
+    const confirmPhoto = document.getElementById('confirm-photo');
+    const navUserName = document.getElementById('nav-user-name');
+    const mobileNavUserName = document.getElementById('mobile-nav-user-name');
+
+    // Initialize the app
+    function initApp() {
+      const loggedInUser = getUser();
+      if (!loggedInUser) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      state.currentUser = loggedInUser;
+
+      if (!state.currentUser.badge) {
+        state.currentUser.badge = state.xp >= 100 ? "topWarrior" : "none";
+        saveUser(state.currentUser);
+      }
+
+      state.savedChallenges = getSavedChallenges();
+      renderSavedChallenges();
+
+      state.comments = getComments().filter(
+        comment => comment.user === state.currentUser.name
+      );
+      renderComments();
+
+      state.completedChallenges = getCompletedChallenges();
+      state.xp = getXP();
+
+      updateProfileInfo();
+      displayUserNameWithBadge();
+      setupEventListeners();
+      generateDailyChallenge();
+      updateNavBackground();
+      setupScrollAnimations();
+    }
+
+    // Update navigation background on scroll
+    function updateNavBackground() {
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav.classList.add('glassmorphism', 'scrolled');
+        } else {
+          nav.classList.remove('glassmorphism', 'scrolled');
+        }
+      });
+    }
+
+    // Scroll animations
+    function setupScrollAnimations() {
+      const elements = document.querySelectorAll('.fade-in, .staggered');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, { threshold: 0.2 });
+
+      elements.forEach(element => observer.observe(element));
+    }
+
+    // Display user name with badge in navigation
+    function displayUserNameWithBadge() {
+      if (state.currentUser) {
+        navUserName.textContent = state.currentUser.name;
+        mobileNavUserName.textContent = state.currentUser.name;
+        if (state.currentUser.badge === "topWarrior") {
+          const badgeImg = document.createElement('img');
+          badgeImg.src = 'eco-badge.png';
+          badgeImg.alt = 'Top Eco Warrior Badge';
+          badgeImg.className = 'badge-icon';
+          navUserName.appendChild(badgeImg);
+
+          const mobileBadgeImg = document.createElement('img');
+          mobileBadgeImg.src = 'eco-badge.png';
+          mobileBadgeImg.alt = 'Top Eco Warrior Badge';
+          mobileBadgeImg.className = 'badge-icon';
+          mobileNavUserName.appendChild(mobileBadgeImg);
+        }
+        document.getElementById('user-stats').classList.remove('hidden');
+        document.getElementById('mobile-user-stats').classList.remove('hidden');
+      }
+    }
+
+    // Update profile information
+    function updateProfileInfo() {
+      if (state.currentUser) {
+        profileName.textContent = state.currentUser.name;
+        profileEmail.textContent = state.currentUser.email;
+        memberSince.textContent = new Date(state.currentUser.joinDate).getFullYear();
+        
+        const daysSinceJoin = Math.floor((new Date() - new Date(state.currentUser.joinDate)) / (1000 * 60 * 60 * 24));
+        daysActive.textContent = daysSinceJoin;
+        
+        challengesCompleted.textContent = state.completedChallenges;
+        const co2 = state.completedChallenges * 2.5;
+        co2Reduced.textContent = `${co2} kg`;
+        xpEarned.textContent = state.xp;
+      }
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      logoutButton.addEventListener('click', handleLogout);
+      mobileLogoutButton.addEventListener('click', handleLogout);
+      
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('translate-x-full');
+      });
+
+      mobileMenuClose.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+      });
+
+      newChallengeBtn.addEventListener('click', generateDailyChallenge);
+      acceptChallengeBtn.addEventListener('click', showPhotoModal);
+      saveChallengeBtn.addEventListener('click', saveChallenge);
+      newDailyChallengeBtn.addEventListener('click', generateDailyChallenge);
+      
+      editProfileBtn.addEventListener('click', showEditProfileModal);
+      closeEditModal.addEventListener('click', closeEditProfileModal);
+      cancelEditBtn.addEventListener('click', closeEditProfileModal);
+      saveProfileBtn.addEventListener('click', saveProfileChanges);
+      editProfileModal.addEventListener('click', (e) => {
+        if (e.target === editProfileModal) {
+          closeEditProfileModal();
+        }
+      });
+
+      newCommentBtn.addEventListener('click', showCommentForm);
+      cancelComment.addEventListener('click', hideCommentForm);
+      submitCommentBtn.addEventListener('click', handleCommentSubmit);
+
+      closePhotoModal.addEventListener('click', closePhotoModalFn);
+      photoModal.addEventListener('click', (e) => {
+        if (e.target === photoModal) {
+          closePhotoModalFn();
+        }
+      });
+      photoUpload.addEventListener('change', handlePhotoUpload);
+      confirmPhoto.addEventListener('click', completeChallenge);
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const targetId = this.getAttribute('data-target');
+          e.preventDefault();
+          if (targetId === 'about') {
+            // Placeholder for About page, adjust as needed
+            window.location.href = 'about.html';
+          } else {
+            window.location.href = `index.html#${targetId}`;
+          }
+          mobileMenu.classList.add('translate-x-full');
+        });
+      });
+    }
+
+    // Handle logout
+    function handleLogout() {
+      clearUser();
+      state.currentUser = null;
+      alert("You have been logged out.");
+      window.location.href = 'index.html';
+    }
+
+    // Show edit profile modal
+    function showEditProfileModal() {
+      editNameInput.value = state.currentUser.name;
+      editEmailInput.value = state.currentUser.email;
+      editProfileModal.classList.add('active');
+    }
+
+    // Close edit profile modal
+    function closeEditProfileModal() {
+      editProfileModal.classList.remove('active');
+      editNameInput.value = '';
+      editEmailInput.value = '';
+    }
+
+    // Save profile changes
+    function saveProfileChanges() {
+      const newName = editNameInput.value.trim();
+      const newEmail = editEmailInput.value.trim();
+
+      if (!newName || newName.length < 2) {
+        alert('Please enter a valid name (at least 2 characters).');
+        return;
+      }
+      if (!newEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      state.currentUser.name = newName;
+      state.currentUser.email = newEmail;
+      saveUser(state.currentUser);
+      updateProfileInfo();
+      displayUserNameWithBadge();
+      closeEditProfileModal();
+      alert('Profile updated successfully! 🌱');
+    }
+
+    // Show photo upload modal
+    function showPhotoModal() {
+      photoModal.classList.add('active');
+      photoUpload.value = '';
+      photoPreview.classList.add('hidden');
+      confirmPhoto.disabled = true;
+    }
+
+    // Close photo upload modal
+    function closePhotoModalFn() {
+      photoModal.classList.remove('active');
+      photoUpload.value = '';
+      photoPreview.classList.add('hidden');
+      confirmPhoto.disabled = true;
+    }
+
+    // Handle photo upload
+    function handlePhotoUpload(e) {
+      const file = e.target.files[0];
+      if (file && file.type.startsWith('image/')) {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          previewImage.src = event.target.result;
+          photoPreview.classList.remove('hidden');
+          confirmPhoto.disabled = false;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        alert('Please upload a valid image file.');
+        photoUpload.value = '';
+      }
+    }
+
+    // Generate a new daily challenge
+    function generateDailyChallenge() {
+      const { index, challenge, fact } = getRandomChallenge();
+      state.currentChallengeIndex = index;
+      dailyChallengeText.textContent = challenge;
+      challengeImpactText.textContent = fact;
+    }
+
+    // Complete the current challenge
+    function completeChallenge() {
+      if (!photoUpload.files[0]) {
+        alert('Please upload a photo as proof.');
+        return;
+      }
+
+      const file = photoUpload.files[0];
+      const reader = new FileReader();
+      reader.onload = () => {
+        const photos = getPhotos();
+        photos.push({
+          challenge: dailyChallengeText.textContent,
+          photo: reader.result,
+          timestamp: new Date().toLocaleString(),
+          user: state.currentUser.name
+        });
+        savePhotos(photos);
+
+        state.completedChallenges++;
+        state.xp += 10;
+        saveCompletedChallenges(state.completedChallenges);
+        saveXP(state.xp);
+        
+        state.currentUser.badge = state.xp >= 100 ? "topWarrior" : "none";
+        saveUser(state.currentUser);
+        displayUserNameWithBadge();
+
+        updateProfileInfo();
+        closePhotoModalFn();
+        alert("Challenge completed! You've earned 10 XP! 🌱");
+        generateDailyChallenge();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Save the current challenge
+    function saveChallenge() {
+      const challenge = dailyChallengeText.textContent;
+      
+      if (!state.savedChallenges.includes(challenge)) {
+        state.savedChallenges.push(challenge);
+        saveSavedChallenges(state.savedChallenges);
+        renderSavedChallenges();
+        alert("Challenge saved to your list! 📌");
+      } else {
+        alert("You've already saved this challenge!");
+      }
+    }
+
+    // Render saved challenges
+    function renderSavedChallenges() {
+      if (state.savedChallenges.length === 0) {
+        noChallengesMessage.classList.remove('hidden');
+        savedChallengesList.innerHTML = '';
+        return;
+      }
+      
+      noChallengesMessage.classList.add('hidden');
+      savedChallengesList.innerHTML = '';
+      
+      state.savedChallenges.forEach((challenge, index) => {
+        const challengeEl = document.createElement('div');
+        challengeEl.className = 'bg-white rounded-lg p-4 flex justify-between items-center';
+        challengeEl.innerHTML = `
+          <div class="flex items-center">
+            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-4">
+              ${index + 1}
+            </div>
+            <p class="text-gray-700">${challenge}</p>
+          </div>
+          <button class="delete-challenge px-3 py-1 text-red-500 hover:text-red-700" data-index="${index}">
+            <i class="fas fa-trash"></i>
+          </button>
+        `;
+        
+        savedChallengesList.appendChild(challengeEl);
+      });
+
+      document.querySelectorAll('.delete-challenge').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const index = parseInt(e.currentTarget.getAttribute('data-index'));
+          state.savedChallenges.splice(index, 1);
+          saveSavedChallenges(state.savedChallenges);
+          renderSavedChallenges();
+        });
+      });
+    }
+
+    // Show comment form
+    function showCommentForm() {
+      commentFormContainer.classList.remove('hidden');
+      newCommentBtn.classList.add('hidden');
+      document.getElementById('comment-text').focus();
+    }
+
+    // Hide comment form
+    function hideCommentForm() {
+      commentFormContainer.classList.add('hidden');
+      newCommentBtn.classList.remove('hidden');
+      document.getElementById('comment-text').value = '';
+    }
+
+    // Handle comment submission
+    function handleCommentSubmit(e) {
+      const commentText = document.getElementById('comment-text').value;
+      if (!commentText.trim()) {
+        alert('Please enter a comment.');
+        return;
+      }
+      const timestamp = new Date().toLocaleString();
+      
+      const newComment = {
+        text: commentText,
+        date: timestamp,
+        user: state.currentUser.name
+      };
+      
+      state.comments.push(newComment);
+      saveComments(state.comments);
+      
+      renderComments();
+      hideCommentForm();
+      alert("Thanks for your comment! It's now visible to the community.");
+    }
+
+    // Render comments
+    function renderComments() {
+      if (state.comments.length === 0) {
+        noCommentsMessage.classList.remove('hidden');
+        commentsList.innerHTML = '';
+        return;
+      }
+      
+      noCommentsMessage.classList.add('hidden');
+      commentsList.innerHTML = '';
+      
+      state.comments.forEach((comment, index) => {
+        const commentEl = document.createElement('div');
+        commentEl.className = 'card-3d bg-white rounded-lg p-6 relative';
+        commentEl.innerHTML = `
+          <div class="flex items-start mb-4">
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold mr-4">
+              ${comment.user.charAt(0)}
+            </div>
+            <div>
+              <h4 class="font-bold text-gray-800">${comment.user}</h4>
+              <p class="text-sm text-gray-500">${comment.date}</p>
+            </div>
+          </div>
+          <p class="text-gray-700 pl-14">${comment.text}</p>
+          <div class="absolute top-4 right-4">
+            <button class="delete-comment px-2 py-1 text-red-500 hover:text-red-700" data-index="${index}">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        
+        commentsList.appendChild(commentEl);
+      });
+      
+      document.querySelectorAll('.delete-comment').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const index = parseInt(e.currentTarget.getAttribute('data-index'));
+          state.comments.splice(index, 1);
+          saveComments(state.comments);
+          renderComments();
+        });
+      });
+    }
+
+    // Initialize the app
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

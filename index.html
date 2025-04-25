@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GreenPledge - Your Eco Journey</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Join GreenPledge to take daily eco-friendly challenges and make a big impact on the planet with small actions.">
+  <meta name="keywords" content="sustainability, eco-friendly, daily challenges, green living, environment">
+  <meta name="author" content="GreenPledge Team">
+  <!-- Open Graph for Social Sharing -->
+  <meta property="og:title" content="GreenPledge - Small Actions, Big Impact">
+  <meta property="og:description" content="Transform your daily habits with micro-actions that create macro impact for our planet.">
+  <meta property="og:image" content="path/to/og-image.jpg">
+  <meta property="og:url" content="https://yourwebsite.com">
+  <meta property="og:type" content="website">
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_ID"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'YOUR_GA_ID');
+  </script>
+  <script defer src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.1/purify.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+      --primary: #4CAF50;
+      --primary-dark: #388E3C;
+      --text: #333333;
+      --background: #E8F5E9;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--background);
+      min-height: 100vh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--text);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+    }
+
+    .nav-link {
+      position: relative;
+      transition: color 0.3s ease;
+      color: #333333 !important;
+    }
+
+    .nav-link:hover {
+      color: var(--primary) !important;
+    }
+
+    .hero-section {
+      position: relative;
+      min-height: 80vh;
+      padding-top: 80px;
+      text-align: center;
+    }
+
+    .flat-btn {
+      background-color: var(--primary);
+      color: white;
+      padding: 12px 24px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+
+    .flat-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .flat-btn-secondary {
+      background-color: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+
+    .flat-btn-secondary:hover {
+      background-color: #f0f0f0;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      padding: 24px;
+    }
+
+    .social-icon {
+      transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-icon:hover {
+      transform: scale(1.2);
+      color: var(--primary);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background-color: white;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    .nav-logo-text {
+      color: #333333 !important;
+    }
+
+    .nav-icon {
+      color: var(--primary) !important;
+    }
+
+    .nav-button {
+      color: #333333 !important;
+    }
+
+    .nav-button.bg-green-500 {
+      background-color: var(--primary) !important;
+      color: white !important;
+    }
+
+    .nav-button.bg-green-500:hover {
+      background-color: var(--primary-dark) !important;
+    }
+
+    .testimonials-container {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .testimonials-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .testimonial-card {
+      flex: 0 0 auto;
+      width: 300px;
+      margin-right: 1.5rem;
+    }
+
+    .scroll-btn {
+      background-color: var(--primary);
+      color: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s ease;
+    }
+
+    .scroll-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .scroll-btn.disabled {
+      background-color: #d1d5db;
+      cursor: not-allowed;
+    }
+
+    .photo-preview {
+      max-width: 100%;
+      max-height: 200px;
+      object-fit: contain;
+      margin-top: 1rem;
+    }
+
+    .badge-icon {
+      width: 20px;
+      height: 20px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    /* Rewards Section Styling */
+    .rewards-table-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    th {
+      background-color: var(--primary);
+      color: white;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    td {
+      background-color: rgba(255, 255, 255, 0.8);
+    }
+
+    .redeem-btn {
+      background-color: var(--primary);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      transition: background-color 0.3s ease;
+      font-size:Karen: 0.875rem;
+      min-width: 80px;
+      text-align: center;
+    }
+
+    .redeem-btn:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .redeem-btn:disabled {
+      background-color: #d1d5db;
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    @media (max-width: 640px) {
+      .hero-section h1 {
+        font-size: 2.5rem;
+      }
+
+      /* Stack table rows for mobile */
+      table {
+        display: block;
+      }
+
+      thead {
+        display: none; /* Hide table headers on mobile */
+      }
+
+      tr {
+        display: block;
+        margin-bottom: 1rem;
+        border-bottom: 2px solid #e5e7eb;
+      }
+
+      td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.5rem;
+        border-bottom: none;
+        background-color: rgba(255, 255, 255, 0.9);
+      }
+
+      td:before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #1f2937;
+        flex: 1;
+        margin-right: 1rem;
+      }
+
+      td:last-child {
+        border-bottom: none;
+      }
+
+      .redeem-btn {
+        padding: 0.5rem;
+        font-size: 0.875rem;
+        min-width: 90px;
+      }
+
+      /* Adjust section padding and font sizes */
+      section {
+        padding-top: 5rem; /* Account for fixed nav */
+        padding-bottom: 2rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      h3 {
+        font-size: 1.25rem;
+      }
+
+      .p-8 {
+        padding: 1.5rem;
+      }
+
+      .max-w-4xl {
+        max-width: 100%;
+        padding-left: 1rem;
+        padding-right: 1rem;
+      }
+
+      /* Adjust navigation button */
+      nav .flex.items-center.space-x-3 a {
+        padding: 0.5rem 1rem;
+        font-size: 0.875rem;
+      }
+    }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+  <!-- Auth Modal -->
+  <div id="auth-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-[1000] opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-full max-w-md p-4 transform scale-90 transition-transform duration-300">
+      <!-- Login Modal -->
+      <div id="login-modal" class="bg-white rounded-2xl overflow-hidden" role="dialog" aria-labelledby="modal-login-title">
+        <div class="p-8">
+          <div class="flex justify-between items-center mb-6">
+            <h1 id="modal-login-title" class="text-2xl font-bold text-gray-800">Welcome Back</h1>
+            <button id="close-auth-modal" class="text-gray-500 hover:text-gray-700 transition-colors">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div id="modal-login-form" class="space-y-4">
+            <div>
+              <label for="modal-login-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input 
+                type="email" 
+                id="modal-login-email" 
+                required
+                aria-required="true"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="your@email.com"
+              >
+            </div>
+            <div>
+              <label for="modal-login-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <input 
+                type="password" 
+                id="modal-login-password" 
+                required
+                aria-required="true"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="••••••••"
+              >
+            </div>
+            <div class="flex items-center justify-between">
+              <div class="flex items-center">
+                <input id="modal-remember-me" type="checkbox" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                <label for="modal-remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
+              </div>
+              <a href="#" class="text-sm text-green-600 hover:text-green-800">Forgot password?</a>
+            </div>
+            <button 
+              id="login-submit"
+              class="w-full flat-btn"
+            >
+              Log In
+            </button>
+            <div class="text-center text-sm text-gray-600 mt-4">
+              Don't have an account? 
+              <a href="#" id="show-modal-signup" class="text-green-600 font-medium hover:text-green-800">Sign up</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Signup Modal -->
+      <div id="signup-modal" class="bg-white rounded-2xl overflow-hidden hidden" role="dialog" aria-labelledby="modal-signup-title">
+        <div class="p-8">
+          <div class="flex justify-between items-center mb-6">
+            <h1 id="modal-signup-title" class="text-2xl font-bold text-gray-800">Join GreenPledge</h1>
+            <button id="close-auth-signup" class="text-gray-500 hover:text-gray-700 transition-colors">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div id="modal-signup-form" class="space-y-4">
+            <div>
+              <label for="modal-signup-name" class="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
+              <input 
+                type="text" 
+                id="modal-signup-name" 
+                required
+                aria-required="true"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="John Doe"
+              >
+            </div>
+            <div>
+              <label for="modal-signup-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <input 
+                type="email" 
+                id="modal-signup-email" 
+                required
+                aria-required="true"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="your@email.com"
+              >
+            </div>
+            <div>
+              <label for="modal-signup-password" class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+              <input 
+                type="password" 
+                id="modal-signup-password" 
+                required
+                aria-required="true"
+                minlength="8"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="••••••••"
+              >
+              <p class="text-xs text-gray-500 mt-1">Minimum 8 characters</p>
+            </div>
+            <div>
+              <label for="modal-signup-confirm-password" class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+              <input 
+                type="password" 
+                id="modal-signup-confirm-password" 
+                required
+                aria-required="true"
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                placeholder="••••••••"
+              >
+            </div>
+            <div class="flex items-center">
+              <input id="modal-accept-terms" type="checkbox" required class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+              <label for="modal-accept-terms" class="ml-2 block text-sm text-gray-700">
+                I agree to the <a href="#" class="text-green-600 hover:text-green-800">Terms</a> and <a href="#" class="text-green-600 hover:text-green-800">Privacy Policy</a>
+              </label>
+            </div>
+            <button 
+              id="signup-submit"
+              class="w-full flat-btn"
+            >
+              Create Account
+            </button>
+            <div class="text-center text-sm text-gray-600 mt-4">
+              Already have an account? 
+              <a href="#" id="show-modal-login" class="text-green-600 font-medium hover:text-green-800">Log in</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Photo Upload Modal -->
+  <div id="photo-upload-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-[1000] opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="w-full max-w-md p-4 transform scale-90 transition-transform duration-300">
+      <div class="bg-white rounded-2xl overflow-hidden" role="dialog" aria-labelledby="photo-upload-title">
+        <div class="p-8">
+          <div class="flex justify-between items-center mb-6">
+            <h1 id="photo-upload-title" class="text-2xl font-bold text-gray-800">Upload Proof</h1>
+            <button id="close-photo-upload-modal" class="text-gray-500 hover:text-gray-700 transition-colors">
+              <i class="fas fa-times text-xl"></i>
+            </button>
+          </div>
+          <div class="space-y-4">
+            <p class="text-gray-600">Please upload a photo to prove you completed the challenge.</p>
+            <div>
+              <input 
+                type="file" 
+                id="challenge-photo" 
+                accept="image/*" 
+                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+              >
+            </div>
+            <div id="photo-preview-container" class="hidden">
+              <img id="photo-preview" class="photo-preview" src="" alt="Uploaded photo preview">
+            </div>
+            <div class="flex space-x-4">
+              <button 
+                id="submit-photo"
+                class="w-full flat-btn"
+              >
+                Submit Proof
+              </button>
+              <button 
+                id="cancel-photo"
+                class="w-full flat-btn-secondary"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 w-full z-[100]" aria-label="Main navigation">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <i class="fas fa-leaf text-xl text-green-500 mr-2 nav-icon"></i>
+          <span class="text-lg font-bold text-gray-800 nav-logo-text">GreenPledge</span>
+        </div>
+
+        <button id="mobile-menu-toggle" class="md:hidden text-gray-800 nav-button">
+          <i class="fas fa-bars text-xl"></i>
+        </button>
+
+        <div class="hidden md:flex items-center space-x-6">
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="hero">Home</a>
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="challenges-section">Challenges</a>
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="community-section">Community</a>
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="rewards-section">Rewards</a>
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link">About</a>
+        </div>
+
+        <div class="hidden md:flex items-center space-x-3">
+          <div id="user-stats" class="hidden text-gray-800 text-sm mr-3">
+            <span id="nav-user-name"></span>
+          </div>
+          <button id="login-button" class="flat-btn text-sm">
+            Sign In
+          </button>
+          <button id="signup-button" class="hidden flat-btn text-sm">
+            Sign Up
+          </button>
+          <button id="profile-button" class="hidden flat-btn text-sm">
+            Profile
+          </button>
+          <button id="logout-button" class="hidden flat-btn-secondary text-sm">
+            Logout
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="md:hidden fixed top-0 right-0 h-full w-64 bg-white p-6 transform translate-x-full transition-transform duration-300">
+        <button id="mobile-menu-close" class="text-gray-800 mb-6 nav-button">
+          <i class="fas fa-times text-xl"></i>
+        </button>
+        <div class="flex flex-col space-y-4">
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="hero">Home</a>
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="challenges-section">Challenges</a>
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="community-section">Community</a>
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="rewards-section">Rewards</a>
+          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link">About</a>
+          <div id="mobile-user-stats" class="hidden text-gray-800 text-sm mb-2">
+            <span id="mobile-nav-user-name" class="block mb-1"></span>
+          </div>
+          <button id="mobile-login-button" class="flat-btn text-sm">
+            Sign In
+          </button>
+          <button id="mobile-signup-button" class="hidden flat-btn text-sm">
+            Sign Up
+          </button>
+          <button id="mobile-profile-button" class="hidden flat-btn text-sm">
+            Profile
+          </button>
+          <button id="mobile-logout-button" class="hidden flat-btn-secondary text-sm">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col justify-center min-h-[80vh] text-center">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+        Small <span class="text-green-500">Actions</span>,<br>
+        Big <span class="text-green-500">Impact</span>
+      </h1>
+      <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto mb-10 leading-relaxed">
+        Transform your daily habits with micro-actions that create macro impact for our planet
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <button id="cta-signup" class="flat-btn">
+          Start Your Journey
+        </button>
+        <button class="flat-btn-secondary">
+          Learn More
+        </button>
+      </div>
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div class="card text-center">
+          <div class="text-2xl font-bold text-gray-800">37+</div>
+          <div class="text-sm text-gray-600">Community Members</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-2xl font-bold text-gray-800">63+</div>
+          <div class="text-sm text-gray-600">Challenges Completed</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-2xl font-bold text-gray-800">0,3+</div>
+          <div class="text-sm text-gray-600">Tons of CO₂ Reduced</div>
+        </div>
+        <div class="card text-center">
+          <div class="text-2xl font-bold text-gray-800">17+</div>
+          <div class="text-sm text-gray-600">Trees Protected</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Daily Challenge Section -->
+  <section id="challenges-section" class="max-w-4xl mx-auto mb-20 py-20">
+    <div class="card">
+      <div class="flex flex-col md:flex-row items-start">
+        <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+          <h2 class="text-2xl font-bold text-gray-800 mb-4">Today's Featured Challenge</h2>
+          <p class="text-gray-600 mb-6" id="featured-challenge">
+            Loading today's challenge...
+          </p>
+          <div class="flex space-x-4">
+            <button id="try-challenge-button" class="flat-btn">
+              I Did This!
+            </button>
+            <button id="save-challenge-button" class="flat-btn-secondary">
+              Save Challenge
+            </button>
+          </div>
+          <div id="challenge-completed" class="hidden flex items-center mt-4 text-green-600">
+            <i class="fas fa-trophy mr-2"></i> Challenge Completed!
+          </div>
+          <div class="mt-4 flex space-x-4">
+            <a href="https://twitter.com/intent/tweet?text=I just completed a challenge on GreenPledge! 🌱 Join me: yourwebsite.com" target="_blank" class="social-icon text-gray-600">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=yourwebsite.com" target="_blank" class="social-icon text-gray-600">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+          </div>
+        </div>
+        <div class="md:w-1/2">
+          <div class="bg-green-50 rounded-xl p-6">
+            <h3 class="font-semibold text-green-800 mb-3 flex items-center">
+              <i class="fas fa-lightbulb mr-2 text-green-500"></i> Why This Matters
+            </h3>
+            <p class="text-green-700 mb-4" id="challenge-impact-text">
+              Loading impact information...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Eco Facts Section -->
+  <section id="facts-section" class="max-w-7xl mx-auto mb-20 py-20">
+    <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">Discover Eco Facts</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="card">
+        <div class="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center text-green-600 mb-6">
+          <i class="fas fa-recycle text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-3">Recycling Revolution</h3>
+        <p class="text-gray-600 mb-6">
+          Recycling one ton of paper saves 17 trees, 7,000 gallons of water, and 4,000 kilowatt hours of electricity.
+        </p>
+        <button class="text-green-600 font-medium flex items-center hover:scale-105 transition-transform">
+          Learn More <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+      </div>
+      <div class="card">
+        <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mb-6">
+          <i class="fas fa-tint text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-3">Water Wisdom</h3>
+        <p class="text-gray-600 mb-6">
+          Turning off the tap while brushing your teeth can save up to 8 gallons of water per day, that's 200 gallons per month!
+        </p>
+        <button class="text-green-600 font-medium flex items-center hover:scale-105 transition-transform">
+          Learn More <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+      </div>
+      <div class="card">
+        <div class="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 mb-6">
+          <i class="fas fa-bolt text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-gray-800 mb-3">Energy Efficiency</h3>
+        <p class="text-gray-600 mb-6">
+          LED bulbs use 75% less energy and last 25 times longer than incandescent lighting, saving money and resources.
+        </p>
+        <button class="text-green-600 font-medium flex items-center hover:scale-105 transition-transform">
+          Learn More <i class="fas fa-arrow-right ml-2"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Community Testimonials Section -->
+  <section id="community-section" class="max-w-7xl mx-auto mb-20 py-20">
+    <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">What Our Community Says</h2>
+    <div class="relative">
+      <button id="scroll-left" class="scroll-btn absolute left-0 top-1/2 transform -translate-y-1/2 z-10">
+        <i class="fas fa-chevron-left"></i>
+      </button>
+      <div id="testimonials-container" class="testimonials-container">
+        <div class="testimonial-card card">
+          <p class="text-gray-600 italic mb-6">"This website helped me reduce my water usage by 30%! The daily challenges make sustainability so easy."</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-white font-bold mr-3">A</div>
+            <div>
+              <h4 class="font-bold text-gray-800">Abdurashid</h4>
+              <p class="text-sm text-gray-500">Member since 2023</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card">
+          <p class="text-gray-600 italic mb-6">"I never knew small changes could make such a difference. GreenPledge opened my eyes to eco-friendly living!"</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-amber-500 flex items-center justify-center text-white font-bold mr-3">S</div>
+            <div>
+              <h4 class="font-bold text-gray-800">Nozima</h4>
+              <p class="text-sm text-gray-500">Member since 2022</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card">
+          <p class="text-gray-600 italic mb-6">"The community challenges are so motivating. I've saved 100kg of CO₂ thanks to GreenPledge!"</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold mr-3">M</div>
+            <div>
+              <h4 class="font-bold text-gray-800">Sardor</h4>
+              <p class="text-sm text-gray-500">Member since 2024</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card">
+          <p class="text-gray-600 italic mb-6">"GreenPledge made me rethink my daily habits. Now I’m more conscious about my carbon footprint!"</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold mr-3">K</div>
+            <div>
+              <h4 class="font-bold text-gray-800">Kamila</h4>
+              <p class="text-sm text-gray-500">Member since 2023</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card">
+          <p class="text-gray-600 italic mb-6">"Thanks to GreenPledge, I’ve cut down on single-use plastics and feel great about my impact!"</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white font-bold mr-3">J</div>
+            <div>
+              <h4 class="font-bold text-gray-800">Jasur</h4>
+              <p class="text-sm text-gray-500">Member since 2021</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card card">
+          <p class="text-gray-600 italic mb-6">"The tips and challenges are practical and fun. I’ve learned so much about sustainability!"</p>
+          <div class="flex items-center">
+            <div class="w-10 h-10 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold mr-3">Z</div>
+            <div>
+              <h4 class="font-bold text-gray-800">Zarina</h4>
+              <p class="text-sm text-gray-500">Member since 2024</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button id="scroll-right" class="scroll-btn absolute right-0 top-1/2 transform -translate-y-1/2 z-10">
+        <i class="fas fa-chevron-right"></i>
+      </button>
+    </div>
+  </section>
+
+  <!-- Rewards Section -->
+  <section id="rewards-section" class="max-w-4xl mx-auto mb-20 py-20">
+    <div class="card">
+      <h2 class="text-4xl font-bold text-center text-gray-800 mb-6">Reward Shop</h2>
+      <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+        <h3 class="text-xl font-semibold text-gray-800">Your XP: <span id="user-xp">0</span></h3>
+        <button id="refresh-xp" class="flat-btn px-4 py-2">
+          <i class="fas fa-sync-alt mr-2"></i> Refresh XP
+        </button>
+      </div>
+      <div class="rewards-table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Reward</th>
+              <th>Points Required</th>
+              <th>Description</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td data-label="Reward">Digital Certificate</td>
+              <td data-label="Points Required">50 points</td>
+              <td data-label="Description">Personalized certificate of eco-achievement (PDF format).</td>
+              <td data-label="Action">
+                <button class="redeem-btn" data-points="50" data-reward="Digital Certificate">Redeem</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Reward">Reusable Cloth Bag</td>
+              <td data-label="Points Required">100 points</td>
+              <td data-label="Description">Eco-friendly bag with GreenPledge logo, ideal for shopping.</td>
+              <td data-label="Action">
+                <button class="redeem-btn" data-points="100" data-reward="Reusable Cloth Bag">Redeem</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Reward">GreenPledge Badge (Physical)</td>
+              <td data-label="Points Required">300 points</td>
+              <td data-label="Description">A collectible badge mailed to you to show off your commitment.</td>
+              <td data-label="Action">
+                <button class="redeem-btn" data-points="300" data-reward="GreenPledge Badge">Redeem</button>
+              </td>
+            </tr>
+            <tr>
+              <td data-label="Reward">T-shirt (GreenPledge Edition)</td>
+              <td data-label="Points Required">400 points</td>
+              <td data-label="Description">A stylish, organic cotton T-shirt with our message and logo.</td>
+              <td data-label="Action">
+                <button class="redeem-btn" data-points="400" data-reward="T-shirt (GreenPledge Edition)">Redeem</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white py-12 border-t border-gray-200">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid md:grid-cols-5 gap-8 mb-8">
+        <div>
+          <h3 class="text-lg font-bold text-gray-800 mb-4">GreenPledge</h3>
+          <p class="text-gray-600 mb-4">Making sustainability simple, one day at a time.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="social-icon text-gray-600"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="social-icon text-gray-600"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-icon text-gray-600"><i class="fab fa-facebook-f"></i></a>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Resources</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Eco Tips</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Challenge Archive</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Carbon Calculator</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Educational Materials</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800 mb-4">About</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Our Mission</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">The Team</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Partners</a></li>
+            <li><a href="#" class="text-gray-600 hover:text-green-600">Press</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Get Updates</h3>
+          <p class="text-gray-600 mb-4">Join our newsletter for weekly eco-tips</p>
+          <div class="flex">
+            <input type="email" id="newsletter-email" placeholder="Your email" class="px-4 py-2 rounded-l-lg border border-r-0 border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent w-full">
+            <button id="newsletter-submit" class="px-4 py-2 bg-green-600 text-white rounded-r-lg hover:bg-green-700 transition-colors">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+        </div>
+        <div>
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Feedback</h3>
+          <div id="feedback-form" class="space-y-4">
+            <textarea id="feedback-text" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Share your thoughts..."></textarea>
+            <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">Submit</button>
+          </div>
+        </div>
+      </div>
+      <div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center">
+        <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 GreenPledge. All rights reserved.</p>
+        <div class="flex space-x-6">
+          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Privacy Policy</a>
+          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Terms of Service</a>
+          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tawk.to Script -->
+  <script type="text/javascript">
+    var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+    (function(){
+      var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+      s1.async=true;
+      s1.src='https://embed.tawk.to/680a3f3b9da1ea190e6563d9/1ipk0e0k3';
+      s1.charset='UTF-8';
+      s1.setAttribute('crossorigin','*');
+      s0.parentNode.insertBefore(s1,s0);
+    })();
+  </script>
+
+  <script type="module">
+    import {
+      saveUser,
+      getUser,
+      saveSavedChallenges,
+      getSavedChallenges,
+      saveCompletedChallenges,
+      getCompletedChallenges,
+      saveXP,
+      getXP,
+      getRandomChallenge
+    } from './dataManager.js';
+
+    // App State
+    const state = {
+      currentUser: null,
+      isAuthenticated: false,
+      currentChallenge: null,
+      currentFact: null,
+      completedChallengesWithProof: [],
+    };
+
+    // DOM Elements
+    const authModal = document.getElementById('auth-modal');
+    const loginModal = document.getElementById('login-modal');
+    const signupModal = document.getElementById('signup-modal');
+    const closeAuthModal = document.getElementById('close-auth-modal');
+    const closeAuthSignup = document.getElementById('close-auth-signup');
+    const showModalSignup = document.getElementById('show-modal-signup');
+    const showModalLogin = document.getElementById('show-modal-login');
+    const loginButton = document.getElementById('login-button');
+    const signupButton = document.getElementById('signup-button');
+    const profileButton = document.getElementById('profile-button');
+    const logoutButton = document.getElementById('logout-button');
+    const mobileLoginButton = document.getElementById('mobile-login-button');
+    const mobileSignupButton = document.getElementById('mobile-signup-button');
+    const mobileProfileButton = document.getElementById('mobile-profile-button');
+    const mobileLogoutButton = document.getElementById('mobile-logout-button');
+    const tryChallengeButton = document.getElementById('try-challenge-button');
+    const saveChallengeButton = document.getElementById('save-challenge-button');
+    const ctaSignupButton = document.getElementById('cta-signup');
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const mobileMenuClose = document.getElementById('mobile-menu-close');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const loginSubmit = document.getElementById('login-submit');
+    const signupSubmit = document.getElementById('signup-submit');
+    const nav = document.querySelector('nav');
+    const featuredChallenge = document.getElementById('featured-challenge');
+    const challengeImpactText = document.getElementById('challenge-impact-text');
+    const newsletterSubmit = document.getElementById('newsletter-submit');
+    const newsletterEmail = document.getElementById('newsletter-email');
+    const scrollLeftBtn = document.getElementById('scroll-left');
+    const scrollRightBtn = document.getElementById('scroll-right');
+    const testimonialsContainer = document.getElementById('testimonials-container');
+    const feedbackForm = document.getElementById('feedback-form');
+    const feedbackText = document.getElementById('feedback-text');
+    const photoUploadModal = document.getElementById('photo-upload-modal');
+    const closePhotoUploadModal = document.getElementById('close-photo-upload-modal');
+    const challengePhotoInput = document.getElementById('challenge-photo');
+    const photoPreviewContainer = document.getElementById('photo-preview-container');
+    const photoPreview = document.getElementById('photo-preview');
+    const submitPhotoButton = document.getElementById('submit-photo');
+    const cancelPhotoButton = document.getElementById('cancel-photo');
+    const ecoWarriorsList = document.getElementById('eco-warriors-list');
+    const navUserName = document.getElementById('nav-user-name');
+    const mobileNavUserName = document.getElementById('mobile-nav-user-name');
+    const userXP = document.getElementById('user-xp');
+    const refreshXPButton = document.getElementById('refresh-xp');
+    const redeemButtons = document.querySelectorAll('.redeem-btn');
+
+    // Initialize the app
+    function initApp() {
+      const loggedInUser = getUser();
+      if (loggedInUser) {
+        state.currentUser = loggedInUser;
+        state.isAuthenticated = true;
+
+        if (!state.currentUser.badge) {
+          const xp = getXP();
+          state.currentUser.badge = xp >= 100 ? "topWarrior" : "none";
+          saveUser(state.currentUser);
+        }
+
+        updateAuthUI();
+        displayUserNameWithBadge();
+        updateXP();
+      }
+      const storedCompletedChallenges = getCompletedChallengesWithProof();
+      if (storedCompletedChallenges) {
+        state.completedChallengesWithProof = storedCompletedChallenges;
+      }
+      generateDailyChallenge();
+      setupEventListeners();
+      updateTestimonialsScroll();
+      populateEcoWarriors();
+    }
+
+    // Update XP display
+    function updateXP() {
+      if (!state.isAuthenticated) {
+        userXP.textContent = "Login to see XP";
+        redeemButtons.forEach(button => {
+          button.disabled = true;
+        });
+        return;
+      }
+      const xp = getXP();
+      userXP.textContent = xp;
+      updateRedeemButtons(xp);
+    }
+
+    // Update redeem buttons based on XP
+    function updateRedeemButtons(xp) {
+      redeemButtons.forEach(button => {
+        const pointsRequired = parseInt(button.getAttribute('data-points'));
+        button.disabled = xp < pointsRequired;
+      });
+    }
+
+    // Handle reward redemption
+    function handleRedeem(e) {
+      if (!state.isAuthenticated) {
+        showLoginModal();
+        alert("Please log in to redeem rewards!");
+        return;
+      }
+      const button = e.target;
+      const pointsRequired = parseInt(button.getAttribute('data-points'));
+      const reward = button.getAttribute('data-reward');
+      let currentXP = getXP();
+
+      if (currentXP < pointsRequired) {
+        alert("You don't have enough XP to redeem this reward!");
+        return;
+      }
+
+      // Deduct XP
+      currentXP -= pointsRequired;
+      saveXP(currentXP);
+      updateXP();
+
+      // Simulate reward redemption (in a real app, this would involve backend integration)
+      alert(`Congratulations! You've redeemed a ${reward}. We'll process your reward soon! 🌱`);
+      
+      // Log the redemption (for analytics or future tracking)
+      console.log(`User redeemed ${reward} for ${pointsRequired} XP`);
+
+      // Update badge status
+      state.currentUser.badge = currentXP >= 100 ? "topWarrior" : "none";
+      saveUser(state.currentUser);
+      displayUserNameWithBadge();
+      populateEcoWarriors();
+    }
+
+    // Generate a new daily challenge
+    function generateDailyChallenge() {
+      const { challenge, fact } = getRandomChallenge();
+      state.currentChallenge = challenge;
+      state.currentFact = fact;
+      featuredChallenge.textContent = challenge;
+      challengeImpactText.textContent = fact;
+      document.getElementById('challenge-completed').classList.add('hidden');
+    }
+
+    // Newsletter subscription handler
+    function handleNewsletterSubmit() {
+      const email = DOMPurify.sanitize(newsletterEmail.value);
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+      alert('Thank you for subscribing to our newsletter! 🌱');
+      newsletterEmail.value = '';
+    }
+
+    // Trap focus in modal
+    function trapFocus(modal) {
+      const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      const firstElement = focusableElements[0];
+      const lastElement = focusableElements[focusableElements.length - 1];
+
+      modal.addEventListener('keydown', (e) => {
+        if (e.key === 'Tab') {
+          if (e.shiftKey && document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          } else if (!e.shiftKey && document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
+      });
+    }
+
+    // Show photo upload modal
+    function showPhotoUploadModal() {
+      photoUploadModal.classList.remove('opacity-0', 'pointer-events-none');
+      photoUploadModal.classList.add('opacity-100', 'pointer-events-auto');
+      trapFocus(photoUploadModal);
+      challengePhotoInput.focus();
+    }
+
+    // Close photo upload modal
+    function closePhotoUploadModalHandler() {
+      photoUploadModal.classList.remove('opacity-100', 'pointer-events-auto');
+      photoUploadModal.classList.add('opacity-0', 'pointer-events-none');
+      photoPreviewContainer.classList.add('hidden');
+      photoPreview.src = '';
+      challengePhotoInput.value = '';
+    }
+
+    // Handle photo upload and preview
+    function handlePhotoUpload() {
+      const file = challengePhotoInput.files[0];
+      if (file) {
+        if (!file.type.startsWith('image/')) {
+          alert('Please upload a valid image file.');
+          challengePhotoInput.value = '';
+          return;
+        }
+        if (file.size > 5 * 1024 * 1024) { // 5MB limit
+          alert('File size exceeds 5MB. Please upload a smaller image.');
+          challengePhotoInput.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          photoPreview.src = e.target.result;
+          photoPreviewContainer.classList.remove('hidden');
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Save completed challenge with photo proof
+    function saveCompletedChallengeWithProof(photoData) {
+      const challengeEntry = {
+        challenge: state.currentChallenge,
+        photo: photoData,
+        date: new Date().toISOString()
+      };
+      state.completedChallengesWithProof.push(challengeEntry);
+      localStorage.setItem('completedChallengesWithProof', JSON.stringify(state.completedChallengesWithProof));
+    }
+
+    // Retrieve completed challenges with proof
+    function getCompletedChallengesWithProof() {
+      const data = localStorage.getItem('completedChallengesWithProof');
+      return data ? JSON.parse(data) : [];
+    }
+
+    // Display user name with badge in navigation
+    function displayUserNameWithBadge() {
+      if (state.currentUser) {
+        navUserName.textContent = state.currentUser.name;
+        mobileNavUserName.textContent = state.currentUser.name;
+        if (state.currentUser.badge === "topWarrior") {
+          const badgeImg = document.createElement('img');
+          badgeImg.src = 'eco-badge.png';
+          badgeImg.alt = 'Top Eco Warrior Badge';
+          badgeImg.className = 'badge-icon';
+          navUserName.appendChild(badgeImg);
+
+          const mobileBadgeImg = document.createElement('img');
+          mobileBadgeImg.src = 'eco-badge.png';
+          mobileBadgeImg.alt = 'Top Eco Warrior Badge';
+          mobileBadgeImg.className = 'badge-icon';
+          mobileNavUserName.appendChild(mobileBadgeImg);
+        }
+      }
+    }
+
+    // Populate Top Eco Warriors
+    function populateEcoWarriors() {
+      const warriors = [
+        { name: state.currentUser ? state.currentUser.name : "Demo User", badge: state.currentUser ? state.currentUser.badge : "topWarrior", xp: state.currentUser ? getXP() : 150 },
+        { name: "EcoFan", badge: "topWarrior", xp: 120 },
+        { name: "GreenStar", badge: "topWarrior", xp: 100 },
+      ].sort((a, b) => b.xp - a.xp);
+
+      ecoWarriorsList.innerHTML = '';
+      warriors.forEach((warrior, index) => {
+        const place = index === 0 ? '🥇 1st Place' : index === 1 ? '🥈 2nd Place' : '🥉 3rd Place';
+        const warriorEl = document.createElement('div');
+        warriorEl.className = 'card text-center';
+        warriorEl.innerHTML = `
+          <h3 class="text-xl font-bold text-gray-800 mb-2">${place}</h3>
+          <p class="text-gray-600">
+            ${warrior.name}
+            ${warrior.badge === "topWarrior" ? '<img src="eco-badge.png" alt="Top Eco Warrior Badge" class="badge-icon inline" />' : ''}
+            - ${warrior.xp} XP
+          </p>
+        `;
+        ecoWarriorsList.appendChild(warriorEl);
+      });
+    }
+
+    // Set up event listeners
+    function setupEventListeners() {
+      loginButton.addEventListener('click', showLoginModal);
+      signupButton.addEventListener('click', showSignupModal);
+      mobileLoginButton.addEventListener('click', showLoginModal);
+      mobileSignupButton.addEventListener('click', showSignupModal);
+      profileButton.addEventListener('click', () => {
+        window.location.href = 'profile.html';
+      });
+      mobileProfileButton.addEventListener('click', () => {
+        window.location.href = 'profile.html';
+      });
+      logoutButton.addEventListener('click', handleLogout);
+      mobileLogoutButton.addEventListener('click', handleLogout);
+
+      closeAuthModal.addEventListener('click', closeModal);
+      closeAuthSignup.addEventListener('click', closeModal);
+
+      authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) {
+          closeModal();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && authModal.classList.contains('active')) {
+          closeModal();
+        }
+        if (e.key === 'Escape' && photoUploadModal.classList.contains('opacity-100')) {
+          closePhotoUploadModalHandler();
+        }
+      });
+
+      showModalSignup.addEventListener('click', (e) => {
+        e.preventDefault();
+        showSignupModal();
+      });
+
+      showModalLogin.addEventListener('click', (e) => {
+        e.preventDefault();
+        showLoginModal();
+      });
+
+      loginSubmit.addEventListener('click', handleModalLogin);
+      signupSubmit.addEventListener('click', handleModalSignup);
+
+      ctaSignupButton.addEventListener('click', () => {
+        if (state.isAuthenticated) {
+          window.location.href = 'profile.html';
+        } else {
+          showSignupModal();
+        }
+      });
+
+      tryChallengeButton.addEventListener('click', () => {
+        if (!state.isAuthenticated) {
+          showLoginModal();
+          alert("Please log in to track your challenges!");
+          return;
+        }
+        showPhotoUploadModal();
+      });
+
+      closePhotoUploadModal.addEventListener('click', closePhotoUploadModalHandler);
+      cancelPhotoButton.addEventListener('click', closePhotoUploadModalHandler);
+
+      photoUploadModal.addEventListener('click', (e) => {
+        if (e.target === photoUploadModal) {
+          closePhotoUploadModalHandler();
+        }
+      });
+
+      challengePhotoInput.addEventListener('change', handlePhotoUpload);
+
+      submitPhotoButton.addEventListener('click', () => {
+        const file = challengePhotoInput.files[0];
+        if (!file) {
+          alert('Please upload a photo to submit proof.');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const photoData = e.target.result;
+          saveCompletedChallengeWithProof(photoData);
+
+          let completedChallenges = getCompletedChallenges();
+          completedChallenges++;
+          saveCompletedChallenges(completedChallenges);
+
+          let xp = getXP();
+          xp += 10;
+          saveXP(xp);
+
+          state.currentUser.badge = xp >= 100 ? "topWarrior" : "none";
+          saveUser(state.currentUser);
+
+          document.getElementById('challenge-completed').classList.remove('hidden');
+          alert("Great job completing today's challenge! 🌱 You've earned 10 XP!");
+          gtag('event', 'challenge_completed', {
+            'event_category': 'Engagement',
+            'event_label': state.currentChallenge
+          });
+          updateAuthUI();
+          displayUserNameWithBadge();
+          populateEcoWarriors();
+          updateXP();
+          generateDailyChallenge();
+          closePhotoUploadModalHandler();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      saveChallengeButton.addEventListener('click', () => {
+        if (!state.isAuthenticated) {
+          showLoginModal();
+          alert("Please log in to save challenges!");
+          return;
+        }
+        const savedChallenges = getSavedChallenges();
+        if (!savedChallenges.includes(state.currentChallenge)) {
+          savedChallenges.push(state.currentChallenge);
+          saveSavedChallenges(savedChallenges);
+          alert("Challenge saved to your profile! 📌");
+        } else {
+          alert("You've already saved this challenge!");
+        }
+      });
+
+      mobileMenuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('translate-x-full');
+      });
+
+      mobileMenuClose.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+      });
+
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+          const targetId = link.getAttribute('data-target');
+          if (!targetId) return;
+          e.preventDefault();
+          const targetElement = document.getElementById(targetId);
+          if (targetElement) {
+            const headerHeight = nav.offsetHeight;
+            const targetPosition = targetElement.offsetTop - headerHeight;
+            window.scrollTo({
+              top: targetPosition,
+              behavior: 'smooth'
+            });
+            mobileMenu.classList.add('translate-x-full');
+          }
+        });
+      });
+
+      refreshXPButton.addEventListener('click', updateXP);
+
+      redeemButtons.forEach(button => {
+        button.addEventListener('click', handleRedeem);
+      });
+
+      newsletterSubmit.addEventListener('click', handleNewsletterSubmit);
+
+      scrollLeftBtn.addEventListener('click', () => {
+        testimonialsContainer.scrollBy({ left: -300, behavior: 'smooth' });
+      });
+
+      scrollRightBtn.addEventListener('click', () => {
+        testimonialsContainer.scrollBy({ left: 300, behavior: 'smooth' });
+      });
+
+      testimonialsContainer.addEventListener('scroll', updateTestimonialsScroll);
+
+      feedbackForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const feedback = DOMPurify.sanitize(feedbackText.value);
+        if (feedback.trim()) {
+          alert('Thank you for your feedback!');
+          feedbackText.value = '';
+          gtag('event', 'feedback_submitted', {
+            'event_category': 'Engagement',
+            'event_label': 'Footer Feedback'
+          });
+        }
+      });
+    }
+
+    // Show login modal
+    function showLoginModal() {
+      authModal.classList.remove('opacity-0', 'pointer-events-none');
+      authModal.classList.add('opacity-100', 'pointer-events-auto', 'active');
+      loginModal.classList.remove('hidden');
+      signupModal.classList.add('hidden');
+      trapFocus(loginModal);
+      loginModal.querySelector('input').focus();
+    }
+
+    // Show signup modal
+    function showSignupModal() {
+      authModal.classList.remove('opacity-0', 'pointer-events-none');
+      authModal.classList.add('opacity-100', 'pointer-events-auto', 'active');
+      signupModal.classList.remove('hidden');
+      loginModal.classList.add('hidden');
+      trapFocus(signupModal);
+      signupModal.querySelector('input').focus();
+    }
+
+    // Close modal
+    function closeModal() {
+      authModal.classList.remove('opacity-100', 'pointer-events-auto', 'active');
+      authModal.classList.add('opacity-0', 'pointer-events-none');
+    }
+
+    // Handle modal login
+    function handleModalLogin(e) {
+      e.preventDefault();
+      const email = DOMPurify.sanitize(document.getElementById('modal-login-email').value);
+      const password = document.getElementById('modal-login-password').value;
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+      if (!password || password.length < 8) {
+        alert('Password must be at least 8 characters long.');
+        return;
+      }
+
+      state.currentUser = {
+        name: "Demo User",
+        email: email,
+        joinDate: new Date(),
+        badge: getXP() >= 100 ? "topWarrior" : "none"
+      };
+
+      saveUser(state.currentUser);
+      state.isAuthenticated = true;
+      updateAuthUI();
+      displayUserNameWithBadge();
+      updateXP();
+      populateEcoWarriors();
+      closeModal();
+
+      setTimeout(() => {
+        alert(`Welcome back, ${state.currentUser.name}!`);
+      }, 300);
+    }
+
+    // Handle modal signup
+    function handleModalSignup(e) {
+      e.preventDefault();
+      const name = DOMPurify.sanitize(document.getElementById('modal-signup-name').value);
+      const email = DOMPurify.sanitize(document.getElementById('modal-signup-email').value);
+      const password = document.getElementById('modal-signup-password').value;
+      const confirmPassword = document.getElementById('modal-signup-confirm-password').value;
+
+      if (!name || name.trim().length < 2) {
+        alert('Please enter a valid name (at least 2 characters).');
+        return;
+      }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+      if (!password || password.length < 8) {
+        alert('Password must be at least 8 characters long.');
+        return;
+      }
+      if (password !== confirmPassword) {
+        alert("Passwords don't match!");
+        return;
+      }
+
+      state.currentUser = {
+        name: name,
+        email: email,
+        joinDate: new Date(),
+        badge: "none"
+      };
+
+      saveUser(state.currentUser);
+      state.isAuthenticated = true;
+      updateAuthUI();
+      displayUserNameWithBadge();
+      updateXP();
+      populateEcoWarriors();
+      closeModal();
+
+      setTimeout(() => {
+        alert(`Welcome to GreenPledge, ${name}!`);
+      }, 300);
+    }
+
+    // Handle logout
+    function handleLogout() {
+      state.currentUser = null;
+      state.isAuthenticated = false;
+      localStorage.removeItem('user');
+      updateAuthUI();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Update UI based on auth state
+    function updateAuthUI() {
+      if (state.isAuthenticated) {
+        loginButton.classList.add('hidden');
+        signupButton.classList.add('hidden');
+        mobileLoginButton.classList.add('hidden');
+        mobileSignupButton.classList.add('hidden');
+        profileButton.classList.remove('hidden');
+        logoutButton.classList.remove('hidden');
+        mobileProfileButton.classList.remove('hidden');
+        mobileLogoutButton.classList.remove('hidden');
+        tryChallengeButton.textContent = "I Did This!";
+        saveChallengeButton.textContent = "Save Challenge";
+        document.getElementById('user-stats').classList.remove('hidden');
+        document.getElementById('mobile-user-stats').classList.remove('hidden');
+      } else {
+        loginButton.classList.remove('hidden');
+        signupButton.classList.remove('hidden');
+        mobileLoginButton.classList.remove('hidden');
+        mobileSignupButton.classList.remove('hidden');
+        profileButton.classList.add('hidden');
+        logoutButton.classList.add('hidden');
+        mobileProfileButton.classList.add('hidden');
+        mobileLogoutButton.classList.add('hidden');
+        tryChallengeButton.textContent = "Try Challenge";
+        saveChallengeButton.textContent = "Save for Later";
+        document.getElementById('user-stats').classList.add('hidden');
+        document.getElementById('mobile-user-stats').classList.add('hidden');
+      }
+    }
+
+    // Update scroll button states
+    function updateTestimonialsScroll() {
+      const scrollLeft = testimonialsContainer.scrollLeft;
+      const maxScroll = testimonialsContainer.scrollWidth - testimonialsContainer.clientWidth;
+
+      scrollLeftBtn.classList.toggle('disabled', scrollLeft <= 0);
+      scrollRightBtn.classList.toggle('disabled', scrollLeft >= maxScroll - 1);
+    }
+
+    // Initialize the app
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+    });
+  </script>
+</body>
+</html>
