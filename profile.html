@@ -217,7 +217,7 @@
         <div class="p-8">
           <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-bold text-gray-800">Edit Profile</h1>
-            <button id="close-edit-modal" class="text-gray-500 hover:text-gray-700 transition-colors">
+            <button id="close-edit-modal" aria-label="Close" class="text-gray-500 hover:text-gray-700 transition-colors">
               <i class="fas fa-times text-xl"></i>
             </button>
           </div>
@@ -233,11 +233,11 @@
               >
             </div>
             <div>
-              <label for="edit-email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+              <label for="edit-email" class="block text-sm font-medium text-gray-700 mb-1">Email (cannot be changed here)</label>
               <input 
                 type="email" 
                 id="edit-email" 
-                required
+                disabled
                 class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 placeholder="your@email.com"
               >
@@ -269,13 +269,14 @@
         <div class="p-8">
           <div class="flex justify-between items-center mb-6">
             <h1 class="text-2xl font-bold text-gray-800">Upload Proof</h1>
-            <button id="close-photo-modal" class="text-gray-500 hover:text-gray-700 transition-colors">
+            <button id="close-photo-modal" aria-label="Close" class="text-gray-500 hover:text-gray-700 transition-colors">
               <i class="fas fa-times text-xl"></i>
             </button>
           </div>
           <div class="space-y-4">
             <div>
-              <label for="photo-upload" class="block text-sm font-medium text-gray-700 mb-1">Upload a photo of your challenge completion</label>
+              <label for="photo-upload" class="block text-sm font-medium text-gray-700 mb-1">Upload a photo showing you completed: <strong id="photo-challenge-name"></strong></label>
+              <p class="text-xs text-gray-500 mb-2">Our team checks every photo. XP is added once it is approved.</p>
               <input 
                 type="file" 
                 id="photo-upload" 
@@ -308,7 +309,7 @@
           <span class="text-xl font-bold text-white nav-logo-text">GreenPledge</span>
         </div>
         
-        <button id="mobile-menu-toggle" class="md:hidden text-white nav-button">
+        <button id="mobile-menu-toggle" aria-label="Open menu" class="md:hidden text-white nav-button">
           <i class="fas fa-bars text-2xl"></i>
         </button>
 
@@ -318,13 +319,14 @@
           <a href="index.html#facts-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="facts-section">Facts</a>
           <a href="index.html#community-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="community-section">Community</a>
           <a href="index.html#rewards-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="rewards-section">Rewards</a>
-          <a href="#" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="about">About</a>
+          <a href="index.html#about-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="about-section">About</a>
         </div>
 
         <div class="hidden md:flex items-center space-x-3">
           <div id="user-stats" class="hidden text-white text-sm mr-3">
             <span id="nav-user-name"></span>
           </div>
+          <a href="admin.html" id="admin-link" class="hidden px-5 py-2 bg-white/90 text-emerald-700 rounded-full font-medium hover:bg-white transition">Admin</a>
           <button id="logout-button" class="px-5 py-2 bg-emerald-600/90 text-white rounded-full font-medium hover:bg-emerald-700 transition nav-button">
             Logout
           </button>
@@ -333,7 +335,7 @@
 
       <!-- Mobile Menu -->
       <div id="mobile-menu" class="md:hidden mobile-menu fixed top-0 right-0 h-full w-64 glassmorphism p-6 transform translate-x-full transition-transform duration-300">
-        <button id="mobile-menu-close" class="text-white mb-6 nav-button">
+        <button id="mobile-menu-close" aria-label="Close menu" class="text-white mb-6 nav-button">
           <i class="fas fa-times text-2xl"></i>
         </button>
         <div class="flex flex-col space-y-4">
@@ -342,10 +344,11 @@
           <a href="index.html#facts-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="facts-section">Facts</a>
           <a href="index.html#community-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="community-section">Community</a>
           <a href="index.html#rewards-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="rewards-section">Rewards</a>
-          <a href="#" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="about">About</a>
+          <a href="index.html#about-section" class="text-white/90 hover:text-emerald-300 transition-colors nav-link" data-target="about-section">About</a>
           <div id="mobile-user-stats" class="hidden text-white text-sm mb-2">
             <span id="mobile-nav-user-name" class="block mb-1"></span>
           </div>
+          <a href="admin.html" id="mobile-admin-link" class="hidden px-5 py-2 bg-white/90 text-emerald-700 rounded-full font-medium text-center">Admin</a>
           <button id="mobile-logout-button" class="px-5 py-2 bg-emerald-600/90 text-white rounded-full font-medium hover:bg-emerald-700 transition nav-button">
             Logout
           </button>
@@ -400,7 +403,7 @@
             <i class="fas fa-trophy gradient-icon"></i>
           </div>
           <div>
-            <div class="text-gray-500 text-sm">Challenges Completed</div>
+            <div class="text-gray-500 text-sm">Verified Challenges</div>
             <div class="text-2xl font-bold" id="challenges-completed">0</div>
           </div>
         </div>
@@ -409,11 +412,11 @@
       <div class="glassmorphism card-3d rounded-xl p-6 staggered" style="transition-delay: 0.4s;">
         <div class="flex items-center">
           <div class="p-3 rounded-full bg-blue-100 text-blue-600 mr-4">
-            <i class="fas fa-leaf gradient-icon"></i>
+            <i class="fas fa-hourglass-half gradient-icon"></i>
           </div>
           <div>
-            <div class="text-gray-500 text-sm">CO₂ Reduced</div>
-            <div class="text-2xl font-bold" id="co2-reduced">0 kg</div>
+            <div class="text-gray-500 text-sm">Waiting for Review</div>
+            <div class="text-2xl font-bold" id="pending-count">0</div>
           </div>
         </div>
       </div>
@@ -484,12 +487,34 @@
       </div>
     </div>
     
+    <!-- My Photo Submissions -->
+    <div class="glassmorphism card-3d rounded-2xl overflow-hidden mb-8 fade-in">
+      <div class="p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-6">
+          <i class="fas fa-camera mr-2 text-green-600 gradient-icon"></i> My Photo Submissions
+        </h2>
+        <div id="submissions-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="text-center py-8 text-gray-500 sm:col-span-2 lg:col-span-3">Loading...</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- My Rewards -->
+    <div class="glassmorphism card-3d rounded-2xl overflow-hidden mb-8 fade-in hidden" id="rewards-box">
+      <div class="p-6">
+        <h2 class="text-xl font-bold text-gray-800 mb-6">
+          <i class="fas fa-gift mr-2 text-purple-600 gradient-icon"></i> My Rewards
+        </h2>
+        <div id="rewards-list" class="space-y-3"></div>
+      </div>
+    </div>
+
     <!-- My Community Comments -->
     <div class="glassmorphism card-3d rounded-2xl overflow-hidden mb-8 fade-in">
       <div class="p-6">
         <div class="flex justify-between items-center mb-6">
           <h2 class="text-xl font-bold text-gray-800">
-            <i class="fas fa-comments mr-2 text-blue-600 gradient-icon"></i> My Community Comments
+            <i class="fas fa-comments mr-2 text-blue-600 gradient-icon"></i> My Stories &amp; Feedback
           </h2>
           <button id="new-comment-btn" class="glow-btn px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
             <i class="fas fa-plus mr-2"></i> Add Comment
@@ -504,7 +529,8 @@
                 id="comment-text" 
                 rows="4" 
                 class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                placeholder="Share your thoughts about GreenPledge with the community..."
+                maxlength="1000"
+                placeholder="Share your GreenPledge story. The best ones are featured on the homepage after review."
                 required
               ></textarea>
             </div>
@@ -528,7 +554,7 @@
         <!-- Comments List -->
         <div id="comments-list" class="space-y-4">
           <div class="text-center py-8 text-gray-500" id="no-comments-message">
-            You haven't posted any comments yet. Click "Add Comment" to share your thoughts!
+            You haven't shared anything yet. Click "Add Comment" to tell us your story!
           </div>
         </div>
       </div>
@@ -538,544 +564,402 @@
   <!-- Footer -->
   <footer class="bg-white/80 py-12 border-t border-gray-200">
     <div class="max-w-7xl mx-auto px-6">
-      <div class="grid md:grid-cols-4 gap-8 mb-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
         <div class="fade-in">
           <h3 class="text-lg font-bold text-gray-800 mb-4">GreenPledge</h3>
           <p class="text-gray-600 mb-4">Making sustainability simple, one day at a time.</p>
-          <div class="flex space-x-4">
-            <a href="#" class="social-icon text-gray-600"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="social-icon text-gray-600"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social-icon text-gray-600"><i class="fab fa-facebook-f"></i></a>
-          </div>
         </div>
         <div class="fade-in">
-          <h3 class="text-lg font-bold text-gray-800 mb-4">Resources</h3>
+          <h3 class="text-lg font-bold text-gray-800 mb-4">Explore</h3>
           <ul class="space-y-2">
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Eco Tips</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Challenge Archive</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Carbon Calculator</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Educational Materials</a></li>
-          </ul>
-        </div>
-        <div class="fade-in">
-          <h3 class="text-lg font-bold text-gray-800 mb-4">About</h3>
-          <ul class="space-y-2">
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Our Mission</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">The Team</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Partners</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Press</a></li>
+            <li><a href="index.html#challenges-section" class="text-gray-600 hover:text-green-600">Daily Challenge</a></li>
+            <li><a href="index.html#leaderboard-section" class="text-gray-600 hover:text-green-600">Leaderboard</a></li>
+            <li><a href="index.html#about-section" class="text-gray-600 hover:text-green-600">Our Story</a></li>
           </ul>
         </div>
         <div class="fade-in">
           <h3 class="text-lg font-bold text-gray-800 mb-4">Get Updates</h3>
-          <p class="text-gray-600 mb-4">Join our newsletter for weekly eco-tips</p>
-          <div class="flex">
-            <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg border border-r-0 border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent w-full">
-            <button class="px-4 py-2 bg-green-600 text-white rounded-r-lg hover:bg-green-700 transition-colors">
-              <i class="fas fa-paper-plane"></i>
-            </button>
-          </div>
+          <p class="text-gray-600 mb-4">Join our newsletter for weekly eco-tips on the <a href="index.html#newsletter-email" class="text-green-600 underline">homepage</a>.</p>
         </div>
       </div>
       <div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center">
-        <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 GreenPledge. All rights reserved.</p>
+        <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2026 GreenPledge. All rights reserved.</p>
         <div class="flex space-x-6">
-          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Privacy Jurisdiction</a>
-          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Terms of Service</a>
-          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Contact Us</a>
+          <a href="privacy.html" class="text-gray-500 hover:text-green-600 text-sm">Privacy Policy</a>
+          <a href="index.html#feedback-form" class="text-gray-500 hover:text-green-600 text-sm">Contact Us</a>
         </div>
       </div>
     </div>
   </footer>
 
   <script type="module">
-    import {
-      saveUser,
-      getUser,
-      updateUser,
-      clearUser,
-      saveSavedChallenges,
-      getSavedChallenges,
-      saveComments,
-      getComments,
-      saveCompletedChallenges,
-      getCompletedChallenges,
-      saveXP,
-      getXP,
-      savePhotos,
-      getPhotos,
-      getRandomChallenge
-    } from './dataManager.js';
+    import * as api from './api.js';
+    import { getTodaysChallenge, getRandomChallenge, getFactFor } from './challenges.js';
+    import { escapeHtml, formatDate, formatNumber, toast, withBusy, statusBadge } from './ui.js';
 
-    // App State
-    const state = {
-      currentUser: null,
-      savedChallenges: [],
-      comments: [],
-      completedChallenges: 0,
-      xp: 0,
-      memberSince: new Date().getFullYear(),
-      currentChallengeIndex: null
-    };
+    const $ = (id) => document.getElementById(id);
+    const state = { profile: null, challenge: null, saved: [], feedback: [] };
 
-    // DOM Elements
-    const logoutButton = document.getElementById('logout-button');
-    const mobileLogoutButton = document.getElementById('mobile-logout-button');
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileMenuClose = document.getElementById('mobile-menu-close');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const newChallengeBtn = document.getElementById('new-challenge-btn');
-    const savedChallengesList = document.getElementById('saved-challenges-list');
-    const noChallengesMessage = document.getElementById('no-challenges-message');
-    const dailyChallengeText = document.getElementById('daily-challenge-text');
-    const acceptChallengeBtn = document.getElementById('accept-challenge');
-    const saveChallengeBtn = document.getElementById('save-challenge');
-    const newDailyChallengeBtn = document.getElementById('new-daily-challenge');
-    const challengeImpactText = document.getElementById('challenge-impact-text');
-    const profileName = document.getElementById('profile-name');
-    const profileEmail = document.getElementById('profile-email');
-    const memberSince = document.getElementById('member-since');
-    const daysActive = document.getElementById('days-active');
-    const challengesCompleted = document.getElementById('challenges-completed');
-    const co2Reduced = document.getElementById('co2-reduced');
-    const xpEarned = document.getElementById('xp-earned');
-    const editProfileBtn = document.getElementById('edit-profile');
-    const editProfileModal = document.getElementById('edit-profile-modal');
-    const closeEditModal = document.getElementById('close-edit-modal');
-    const cancelEditBtn = document.getElementById('cancel-edit');
-    const saveProfileBtn = document.getElementById('save-profile');
-    const editNameInput = document.getElementById('edit-name');
-    const editEmailInput = document.getElementById('edit-email');
-    const newCommentBtn = document.getElementById('new-comment-btn');
-    const commentFormContainer = document.getElementById('comment-form-container');
-    const submitCommentBtn = document.getElementById('submit-comment');
-    const cancelComment = document.getElementById('cancel-comment');
-    const commentsList = document.getElementById('comments-list');
-    const noCommentsMessage = document.getElementById('no-comments-message');
-    const nav = document.querySelector('nav');
-    const photoModal = document.getElementById('photo-modal');
-    const closePhotoModal = document.getElementById('close-photo-modal');
-    const photoUpload = document.getElementById('photo-upload');
-    const photoPreview = document.getElementById('photo-preview');
-    const previewImage = document.getElementById('preview-image');
-    const confirmPhoto = document.getElementById('confirm-photo');
-    const navUserName = document.getElementById('nav-user-name');
-    const mobileNavUserName = document.getElementById('mobile-nav-user-name');
+    async function init() {
+      setupEventListeners();
+      setupNavBackground();
+      setupScrollAnimations();
 
-    // Initialize the app
-    function initApp() {
-      const loggedInUser = getUser();
-      if (!loggedInUser) {
+      if (!api.isConfigured) {
+        window.location.href = 'index.html';
+        return;
+      }
+      api.onAuthChange((event) => {
+        if (event === 'SIGNED_OUT') window.location.href = 'index.html';
+      });
+
+      try {
+        state.profile = await api.getMyProfile();
+      } catch (e) {
+        toast(api.friendlyError(e), 'error');
+      }
+      if (!state.profile) {
         window.location.href = 'index.html';
         return;
       }
 
-      state.currentUser = loggedInUser;
-
-      if (!state.currentUser.badge) {
-        state.currentUser.badge = state.xp >= 100 ? "topWarrior" : "none";
-        saveUser(state.currentUser);
-      }
-
-      state.savedChallenges = getSavedChallenges();
-      renderSavedChallenges();
-
-      state.comments = getComments().filter(
-        comment => comment.user === state.currentUser.name
-      );
-      renderComments();
-
-      state.completedChallenges = getCompletedChallenges();
-      state.xp = getXP();
-
-      updateProfileInfo();
-      displayUserNameWithBadge();
-      setupEventListeners();
-      generateDailyChallenge();
-      updateNavBackground();
-      setupScrollAnimations();
+      showChallenge(getTodaysChallenge());
+      renderProfile();
+      await Promise.all([loadSubmissions(), loadSaved(), loadFeedback(), loadRewards()]);
     }
 
-    // Update navigation background on scroll
-    function updateNavBackground() {
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-          nav.classList.add('glassmorphism', 'scrolled');
+    // ---------------------------------------------------------------- profile
+    function renderProfile() {
+      const p = state.profile;
+      $('profile-name').textContent = p.name;
+      $('profile-email').textContent = p.email;
+      $('member-since').textContent = formatDate(p.created_at);
+      const days = Math.max(1, Math.ceil((Date.now() - new Date(p.created_at)) / 86400000));
+      $('days-active').textContent = formatNumber(days);
+      $('xp-earned').textContent = formatNumber(p.xp);
+
+      const badge = p.xp >= 100 ? ' <img src="badge.jpg" alt="Top Eco Warrior badge" class="badge-icon inline rounded-full">' : '';
+      $('nav-user-name').innerHTML = escapeHtml(p.name) + badge;
+      $('mobile-nav-user-name').innerHTML = escapeHtml(p.name) + badge;
+      $('user-stats').classList.remove('hidden');
+      $('mobile-user-stats').classList.remove('hidden');
+      $('admin-link').classList.toggle('hidden', !p.is_admin);
+      $('mobile-admin-link').classList.toggle('hidden', !p.is_admin);
+    }
+
+    function openEditProfile() {
+      $('edit-name').value = state.profile.name;
+      $('edit-email').value = state.profile.email;
+      $('edit-profile-modal').classList.add('active');
+    }
+
+    function closeEditProfile() {
+      $('edit-profile-modal').classList.remove('active');
+    }
+
+    async function saveProfile() {
+      const name = $('edit-name').value.trim();
+      if (name.length < 2 || name.length > 60) return toast('Name must be 2–60 characters.', 'error');
+      await withBusy($('save-profile'), 'Saving...', async () => {
+        try {
+          await api.updateMyName(name);
+          state.profile.name = name;
+          renderProfile();
+          closeEditProfile();
+          toast('Profile updated 🌱');
+        } catch (e) {
+          toast(api.friendlyError(e), 'error');
+        }
+      });
+    }
+
+    // ---------------------------------------------------------------- submissions
+    async function loadSubmissions() {
+      const list = $('submissions-list');
+      try {
+        const rows = await api.listMySubmissions();
+        const approved = rows.filter(r => r.status === 'approved').length;
+        const pending = rows.filter(r => r.status === 'pending').length;
+        $('challenges-completed').textContent = formatNumber(approved);
+        $('pending-count').textContent = formatNumber(pending);
+
+        if (!rows.length) {
+          list.innerHTML = '<div class="text-center py-8 text-gray-500 sm:col-span-2 lg:col-span-3">No photos yet. Do today\'s challenge and click "I Did This!" to send your first one.</div>';
+          return;
+        }
+        const urls = await api.photoUrls(rows.map(r => r.photo_path));
+        list.innerHTML = rows.map(r => `
+          <div class="bg-white rounded-lg overflow-hidden shadow-sm">
+            ${urls[r.photo_path]
+              ? `<img src="${escapeHtml(urls[r.photo_path])}" alt="Proof photo" class="w-full h-40 object-cover" loading="lazy">`
+              : '<div class="w-full h-40 bg-gray-100 flex items-center justify-center text-gray-400"><i class="fas fa-image text-3xl"></i></div>'}
+            <div class="p-3">
+              <p class="text-sm text-gray-800 mb-2">${escapeHtml(r.challenge)}</p>
+              <div class="flex items-center justify-between text-xs text-gray-500">
+                <span>${formatDate(r.created_at)}</span>
+                <span>${statusBadge[r.status] || ''}${r.status === 'approved' ? ` <span class="text-green-700 font-semibold">+${r.xp_awarded} XP</span>` : ''}</span>
+              </div>
+            </div>
+          </div>`).join('');
+      } catch (e) {
+        list.innerHTML = `<div class="text-center py-8 text-red-600 sm:col-span-2 lg:col-span-3">${escapeHtml(api.friendlyError(e))}</div>`;
+      }
+    }
+
+    async function loadRewards() {
+      try {
+        const rows = await api.listMyRewardRequests();
+        if (!rows.length) return;
+        $('rewards-box').classList.remove('hidden');
+        $('rewards-list').innerHTML = rows.map(r => `
+          <div class="bg-white rounded-lg p-4 flex justify-between items-center">
+            <div>
+              <p class="text-gray-800 font-medium">${escapeHtml(r.reward)}</p>
+              <p class="text-xs text-gray-500">${formatDate(r.created_at)} · ${r.points} XP</p>
+            </div>
+            ${statusBadge[r.status] || ''}
+          </div>`).join('');
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    // ---------------------------------------------------------------- challenges
+    function showChallenge(c) {
+      state.challenge = c;
+      $('daily-challenge-text').textContent = c.challenge;
+      $('challenge-impact-text').textContent = c.fact;
+    }
+
+    function openPhotoModal() {
+      $('photo-challenge-name').textContent = state.challenge.challenge;
+      $('photo-modal').classList.add('active');
+      $('photo-upload').value = '';
+      $('photo-preview').classList.add('hidden');
+      $('confirm-photo').disabled = true;
+    }
+
+    function closePhotoModal() {
+      $('photo-modal').classList.remove('active');
+      $('photo-upload').value = '';
+      $('photo-preview').classList.add('hidden');
+      $('confirm-photo').disabled = true;
+    }
+
+    function handlePhotoChosen(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/') && !/\.(heic|heif)$/i.test(file.name)) {
+        toast('Please choose an image file.', 'error');
+        e.target.value = '';
+        return;
+      }
+      $('preview-image').src = URL.createObjectURL(file);
+      $('photo-preview').classList.remove('hidden');
+      $('confirm-photo').disabled = false;
+    }
+
+    async function submitPhoto() {
+      const file = $('photo-upload').files[0];
+      if (!file) return toast('Please choose a photo first.', 'error');
+      await withBusy($('confirm-photo'), 'Uploading...', async () => {
+        try {
+          await api.submitProof(file, state.challenge.challenge);
+          closePhotoModal();
+          toast('Photo sent for review 🌱 You get XP once it is approved.');
+          await loadSubmissions();
+        } catch (e) {
+          toast(api.friendlyError(e), 'error', 6000);
+        }
+      });
+      $('confirm-photo').disabled = !$('photo-upload').files[0];
+    }
+
+    async function loadSaved() {
+      try {
+        state.saved = (await api.listSavedChallenges()).map(r => r.challenge);
+      } catch (e) {
+        state.saved = [];
+      }
+      renderSaved();
+    }
+
+    async function saveCurrent() {
+      try {
+        const added = await api.saveChallenge(state.challenge.challenge);
+        if (added) {
+          state.saved.push(state.challenge.challenge);
+          renderSaved();
+          toast('Challenge saved 📌');
         } else {
-          nav.classList.remove('glassmorphism', 'scrolled');
+          toast('You already saved this challenge.', 'info');
+        }
+      } catch (e) {
+        toast(api.friendlyError(e), 'error');
+      }
+    }
+
+    function renderSaved() {
+      const list = $('saved-challenges-list');
+      list.querySelectorAll('.saved-item').forEach(el => el.remove());
+      $('no-challenges-message').classList.toggle('hidden', state.saved.length > 0);
+      state.saved.forEach((challenge, index) => {
+        const el = document.createElement('div');
+        el.className = 'saved-item bg-white rounded-lg p-4 flex justify-between items-center gap-3';
+        el.innerHTML = `
+          <div class="flex items-center">
+            <div class="w-8 h-8 shrink-0 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-4">${index + 1}</div>
+            <p class="text-gray-700">${escapeHtml(challenge)}</p>
+          </div>
+          <div class="flex shrink-0">
+            <button class="do-challenge px-3 py-1 text-green-600 hover:text-green-800" title="I did this"><i class="fas fa-camera"></i></button>
+            <button class="delete-challenge px-3 py-1 text-red-500 hover:text-red-700" title="Remove"><i class="fas fa-trash"></i></button>
+          </div>`;
+        el.querySelector('.do-challenge').addEventListener('click', () => {
+          showChallenge({ challenge, fact: getFactFor(challenge) });
+          openPhotoModal();
+        });
+        el.querySelector('.delete-challenge').addEventListener('click', async () => {
+          try {
+            await api.removeSavedChallenge(challenge);
+            state.saved = state.saved.filter(c => c !== challenge);
+            renderSaved();
+          } catch (e) {
+            toast(api.friendlyError(e), 'error');
+          }
+        });
+        list.appendChild(el);
+      });
+    }
+
+    // ---------------------------------------------------------------- feedback
+    async function loadFeedback() {
+      try {
+        state.feedback = await api.listMyFeedback();
+      } catch (e) {
+        state.feedback = [];
+      }
+      renderFeedback();
+    }
+
+    function renderFeedback() {
+      const list = $('comments-list');
+      list.querySelectorAll('.comment-item').forEach(el => el.remove());
+      $('no-comments-message').classList.toggle('hidden', state.feedback.length > 0);
+      state.feedback.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'comment-item card-3d bg-white rounded-lg p-6 relative';
+        el.innerHTML = `
+          <div class="flex items-start mb-4">
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold mr-4">${escapeHtml(state.profile.name.charAt(0).toUpperCase())}</div>
+            <div>
+              <h4 class="font-bold text-gray-800">${escapeHtml(state.profile.name)}</h4>
+              <p class="text-sm text-gray-500">${formatDate(item.created_at)} · ${item.is_public ? 'Featured on the homepage' : 'Private (not featured)'}</p>
+            </div>
+          </div>
+          <p class="text-gray-700 pl-14 whitespace-pre-line">${escapeHtml(item.message)}</p>
+          <div class="absolute top-4 right-4">
+            <button class="delete-comment px-2 py-1 text-red-500 hover:text-red-700" title="Delete"><i class="fas fa-trash"></i></button>
+          </div>`;
+        el.querySelector('.delete-comment').addEventListener('click', async () => {
+          if (!window.confirm('Delete this comment?')) return;
+          try {
+            await api.deleteFeedback(item.id);
+            state.feedback = state.feedback.filter(f => f.id !== item.id);
+            renderFeedback();
+          } catch (e) {
+            toast(api.friendlyError(e), 'error');
+          }
+        });
+        list.appendChild(el);
+      });
+    }
+
+    async function submitComment() {
+      const text = $('comment-text').value.trim();
+      if (!text) return toast('Please write something first.', 'info');
+      await withBusy($('submit-comment'), 'Posting...', async () => {
+        try {
+          await api.sendFeedback(text, state.profile.name);
+          hideCommentForm();
+          toast('Thanks! We will review it before featuring it on the homepage.');
+          await loadFeedback();
+        } catch (e) {
+          toast(api.friendlyError(e), 'error');
         }
       });
     }
 
-    // Scroll animations
+    function showCommentForm() {
+      $('comment-form-container').classList.remove('hidden');
+      $('new-comment-btn').classList.add('hidden');
+      $('comment-text').focus();
+    }
+
+    function hideCommentForm() {
+      $('comment-form-container').classList.add('hidden');
+      $('new-comment-btn').classList.remove('hidden');
+      $('comment-text').value = '';
+    }
+
+    // ---------------------------------------------------------------- page chrome
+    function setupNavBackground() {
+      const nav = document.querySelector('nav');
+      window.addEventListener('scroll', () => {
+        nav.classList.toggle('glassmorphism', window.scrollY > 50);
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+      });
+    }
+
     function setupScrollAnimations() {
-      const elements = document.querySelectorAll('.fade-in, .staggered');
       const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.2 });
-
-      elements.forEach(element => observer.observe(element));
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-in, .staggered').forEach(el => observer.observe(el));
     }
 
-    // Display user name with badge in navigation
-    function displayUserNameWithBadge() {
-      if (state.currentUser) {
-        navUserName.textContent = state.currentUser.name;
-        mobileNavUserName.textContent = state.currentUser.name;
-        if (state.currentUser.badge === "topWarrior") {
-          const badgeImg = document.createElement('img');
-          badgeImg.src = 'eco-badge.png';
-          badgeImg.alt = 'Top Eco Warrior Badge';
-          badgeImg.className = 'badge-icon';
-          navUserName.appendChild(badgeImg);
-
-          const mobileBadgeImg = document.createElement('img');
-          mobileBadgeImg.src = 'eco-badge.png';
-          mobileBadgeImg.alt = 'Top Eco Warrior Badge';
-          mobileBadgeImg.className = 'badge-icon';
-          mobileNavUserName.appendChild(mobileBadgeImg);
-        }
-        document.getElementById('user-stats').classList.remove('hidden');
-        document.getElementById('mobile-user-stats').classList.remove('hidden');
-      }
-    }
-
-    // Update profile information
-    function updateProfileInfo() {
-      if (state.currentUser) {
-        profileName.textContent = state.currentUser.name;
-        profileEmail.textContent = state.currentUser.email;
-        memberSince.textContent = new Date(state.currentUser.joinDate).getFullYear();
-        
-        const daysSinceJoin = Math.floor((new Date() - new Date(state.currentUser.joinDate)) / (1000 * 60 * 60 * 24));
-        daysActive.textContent = daysSinceJoin;
-        
-        challengesCompleted.textContent = state.completedChallenges;
-        const co2 = state.completedChallenges * 2.5;
-        co2Reduced.textContent = `${co2} kg`;
-        xpEarned.textContent = state.xp;
-      }
-    }
-
-    // Set up event listeners
-    function setupEventListeners() {
-      logoutButton.addEventListener('click', handleLogout);
-      mobileLogoutButton.addEventListener('click', handleLogout);
-      
-      mobileMenuToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('translate-x-full');
-      });
-
-      mobileMenuClose.addEventListener('click', () => {
-        mobileMenu.classList.add('translate-x-full');
-      });
-
-      newChallengeBtn.addEventListener('click', generateDailyChallenge);
-      acceptChallengeBtn.addEventListener('click', showPhotoModal);
-      saveChallengeBtn.addEventListener('click', saveChallenge);
-      newDailyChallengeBtn.addEventListener('click', generateDailyChallenge);
-      
-      editProfileBtn.addEventListener('click', showEditProfileModal);
-      closeEditModal.addEventListener('click', closeEditProfileModal);
-      cancelEditBtn.addEventListener('click', closeEditProfileModal);
-      saveProfileBtn.addEventListener('click', saveProfileChanges);
-      editProfileModal.addEventListener('click', (e) => {
-        if (e.target === editProfileModal) {
-          closeEditProfileModal();
-        }
-      });
-
-      newCommentBtn.addEventListener('click', showCommentForm);
-      cancelComment.addEventListener('click', hideCommentForm);
-      submitCommentBtn.addEventListener('click', handleCommentSubmit);
-
-      closePhotoModal.addEventListener('click', closePhotoModalFn);
-      photoModal.addEventListener('click', (e) => {
-        if (e.target === photoModal) {
-          closePhotoModalFn();
-        }
-      });
-      photoUpload.addEventListener('change', handlePhotoUpload);
-      confirmPhoto.addEventListener('click', completeChallenge);
-
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-          const targetId = this.getAttribute('data-target');
-          e.preventDefault();
-          if (targetId === 'about') {
-            // Placeholder for About page, adjust as needed
-            window.location.href = 'about.html';
-          } else {
-            window.location.href = `index.html#${targetId}`;
-          }
-          mobileMenu.classList.add('translate-x-full');
-        });
-      });
-    }
-
-    // Handle logout
-    function handleLogout() {
-      clearUser();
-      state.currentUser = null;
-      alert("You have been logged out.");
+    async function logout() {
+      await api.signOut();
       window.location.href = 'index.html';
     }
 
-    // Show edit profile modal
-    function showEditProfileModal() {
-      editNameInput.value = state.currentUser.name;
-      editEmailInput.value = state.currentUser.email;
-      editProfileModal.classList.add('active');
-    }
+    function setupEventListeners() {
+      $('logout-button').addEventListener('click', logout);
+      $('mobile-logout-button').addEventListener('click', logout);
+      $('mobile-menu-toggle').addEventListener('click', () => $('mobile-menu').classList.toggle('translate-x-full'));
+      $('mobile-menu-close').addEventListener('click', () => $('mobile-menu').classList.add('translate-x-full'));
 
-    // Close edit profile modal
-    function closeEditProfileModal() {
-      editProfileModal.classList.remove('active');
-      editNameInput.value = '';
-      editEmailInput.value = '';
-    }
-
-    // Save profile changes
-    function saveProfileChanges() {
-      const newName = editNameInput.value.trim();
-      const newEmail = editEmailInput.value.trim();
-
-      if (!newName || newName.length < 2) {
-        alert('Please enter a valid name (at least 2 characters).');
-        return;
-      }
-      if (!newEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newEmail)) {
-        alert('Please enter a valid email address.');
-        return;
-      }
-
-      state.currentUser.name = newName;
-      state.currentUser.email = newEmail;
-      saveUser(state.currentUser);
-      updateProfileInfo();
-      displayUserNameWithBadge();
-      closeEditProfileModal();
-      alert('Profile updated successfully! 🌱');
-    }
-
-    // Show photo upload modal
-    function showPhotoModal() {
-      photoModal.classList.add('active');
-      photoUpload.value = '';
-      photoPreview.classList.add('hidden');
-      confirmPhoto.disabled = true;
-    }
-
-    // Close photo upload modal
-    function closePhotoModalFn() {
-      photoModal.classList.remove('active');
-      photoUpload.value = '';
-      photoPreview.classList.add('hidden');
-      confirmPhoto.disabled = true;
-    }
-
-    // Handle photo upload
-    function handlePhotoUpload(e) {
-      const file = e.target.files[0];
-      if (file && file.type.startsWith('image/')) {
-        const reader = new FileReader();
-        reader.onload = (event) => {
-          previewImage.src = event.target.result;
-          photoPreview.classList.remove('hidden');
-          confirmPhoto.disabled = false;
-        };
-        reader.readAsDataURL(file);
-      } else {
-        alert('Please upload a valid image file.');
-        photoUpload.value = '';
-      }
-    }
-
-    // Generate a new daily challenge
-    function generateDailyChallenge() {
-      const { index, challenge, fact } = getRandomChallenge();
-      state.currentChallengeIndex = index;
-      dailyChallengeText.textContent = challenge;
-      challengeImpactText.textContent = fact;
-    }
-
-    // Complete the current challenge
-    function completeChallenge() {
-      if (!photoUpload.files[0]) {
-        alert('Please upload a photo as proof.');
-        return;
-      }
-
-      const file = photoUpload.files[0];
-      const reader = new FileReader();
-      reader.onload = () => {
-        const photos = getPhotos();
-        photos.push({
-          challenge: dailyChallengeText.textContent,
-          photo: reader.result,
-          timestamp: new Date().toLocaleString(),
-          user: state.currentUser.name
-        });
-        savePhotos(photos);
-
-        state.completedChallenges++;
-        state.xp += 10;
-        saveCompletedChallenges(state.completedChallenges);
-        saveXP(state.xp);
-        
-        state.currentUser.badge = state.xp >= 100 ? "topWarrior" : "none";
-        saveUser(state.currentUser);
-        displayUserNameWithBadge();
-
-        updateProfileInfo();
-        closePhotoModalFn();
-        alert("Challenge completed! You've earned 10 XP! 🌱");
-        generateDailyChallenge();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    // Save the current challenge
-    function saveChallenge() {
-      const challenge = dailyChallengeText.textContent;
-      
-      if (!state.savedChallenges.includes(challenge)) {
-        state.savedChallenges.push(challenge);
-        saveSavedChallenges(state.savedChallenges);
-        renderSavedChallenges();
-        alert("Challenge saved to your list! 📌");
-      } else {
-        alert("You've already saved this challenge!");
-      }
-    }
-
-    // Render saved challenges
-    function renderSavedChallenges() {
-      if (state.savedChallenges.length === 0) {
-        noChallengesMessage.classList.remove('hidden');
-        savedChallengesList.innerHTML = '';
-        return;
-      }
-      
-      noChallengesMessage.classList.add('hidden');
-      savedChallengesList.innerHTML = '';
-      
-      state.savedChallenges.forEach((challenge, index) => {
-        const challengeEl = document.createElement('div');
-        challengeEl.className = 'bg-white rounded-lg p-4 flex justify-between items-center';
-        challengeEl.innerHTML = `
-          <div class="flex items-center">
-            <div class="w-8 h-8 rounded-full bg-green-100 flex items-center justify-center text-green-600 mr-4">
-              ${index + 1}
-            </div>
-            <p class="text-gray-700">${challenge}</p>
-          </div>
-          <button class="delete-challenge px-3 py-1 text-red-500 hover:text-red-700" data-index="${index}">
-            <i class="fas fa-trash"></i>
-          </button>
-        `;
-        
-        savedChallengesList.appendChild(challengeEl);
+      $('accept-challenge').addEventListener('click', openPhotoModal);
+      $('save-challenge').addEventListener('click', saveCurrent);
+      $('new-daily-challenge').addEventListener('click', () => showChallenge(getRandomChallenge(state.challenge && state.challenge.index)));
+      $('new-challenge-btn').addEventListener('click', () => {
+        showChallenge(getRandomChallenge(state.challenge && state.challenge.index));
+        $('daily-challenge-text').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
 
-      document.querySelectorAll('.delete-challenge').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const index = parseInt(e.currentTarget.getAttribute('data-index'));
-          state.savedChallenges.splice(index, 1);
-          saveSavedChallenges(state.savedChallenges);
-          renderSavedChallenges();
-        });
+      $('edit-profile').addEventListener('click', openEditProfile);
+      $('close-edit-modal').addEventListener('click', closeEditProfile);
+      $('cancel-edit').addEventListener('click', closeEditProfile);
+      $('save-profile').addEventListener('click', saveProfile);
+      $('edit-profile-modal').addEventListener('click', (e) => { if (e.target === $('edit-profile-modal')) closeEditProfile(); });
+
+      $('new-comment-btn').addEventListener('click', showCommentForm);
+      $('cancel-comment').addEventListener('click', hideCommentForm);
+      $('submit-comment').addEventListener('click', submitComment);
+
+      $('close-photo-modal').addEventListener('click', closePhotoModal);
+      $('photo-modal').addEventListener('click', (e) => { if (e.target === $('photo-modal')) closePhotoModal(); });
+      $('photo-upload').addEventListener('change', handlePhotoChosen);
+      $('confirm-photo').addEventListener('click', submitPhoto);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        closePhotoModal();
+        closeEditProfile();
       });
     }
 
-    // Show comment form
-    function showCommentForm() {
-      commentFormContainer.classList.remove('hidden');
-      newCommentBtn.classList.add('hidden');
-      document.getElementById('comment-text').focus();
-    }
-
-    // Hide comment form
-    function hideCommentForm() {
-      commentFormContainer.classList.add('hidden');
-      newCommentBtn.classList.remove('hidden');
-      document.getElementById('comment-text').value = '';
-    }
-
-    // Handle comment submission
-    function handleCommentSubmit(e) {
-      const commentText = document.getElementById('comment-text').value;
-      if (!commentText.trim()) {
-        alert('Please enter a comment.');
-        return;
-      }
-      const timestamp = new Date().toLocaleString();
-      
-      const newComment = {
-        text: commentText,
-        date: timestamp,
-        user: state.currentUser.name
-      };
-      
-      state.comments.push(newComment);
-      saveComments(state.comments);
-      
-      renderComments();
-      hideCommentForm();
-      alert("Thanks for your comment! It's now visible to the community.");
-    }
-
-    // Render comments
-    function renderComments() {
-      if (state.comments.length === 0) {
-        noCommentsMessage.classList.remove('hidden');
-        commentsList.innerHTML = '';
-        return;
-      }
-      
-      noCommentsMessage.classList.add('hidden');
-      commentsList.innerHTML = '';
-      
-      state.comments.forEach((comment, index) => {
-        const commentEl = document.createElement('div');
-        commentEl.className = 'card-3d bg-white rounded-lg p-6 relative';
-        commentEl.innerHTML = `
-          <div class="flex items-start mb-4">
-            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold mr-4">
-              ${comment.user.charAt(0)}
-            </div>
-            <div>
-              <h4 class="font-bold text-gray-800">${comment.user}</h4>
-              <p class="text-sm text-gray-500">${comment.date}</p>
-            </div>
-          </div>
-          <p class="text-gray-700 pl-14">${comment.text}</p>
-          <div class="absolute top-4 right-4">
-            <button class="delete-comment px-2 py-1 text-red-500 hover:text-red-700" data-index="${index}">
-              <i class="fas fa-trash"></i>
-            </button>
-          </div>
-        `;
-        
-        commentsList.appendChild(commentEl);
-      });
-      
-      document.querySelectorAll('.delete-comment').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          const index = parseInt(e.currentTarget.getAttribute('data-index'));
-          state.comments.splice(index, 1);
-          saveComments(state.comments);
-          renderComments();
-        });
-      });
-    }
-
-    // Initialize the app
-    window.addEventListener('DOMContentLoaded', initApp);
+    init();
   </script>
 </body>
 </html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>GreenPledge Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    body { font-family: 'Poppins', sans-serif; background: #f4f7f5; }
+    .tab-btn[aria-selected="true"] { background: #059669; color: #fff; }
+    .card { background: #fff; border-radius: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center font-bold text-gray-800">
+        <i class="fas fa-leaf text-green-600 mr-2"></i> GreenPledge <span class="ml-2 text-sm font-medium text-gray-500">Admin</span>
+      </a>
+      <div class="flex items-center gap-3 text-sm">
+        <span id="admin-name" class="text-gray-600"></span>
+        <a href="profile.html" class="text-green-700 hover:underline">My profile</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div id="gate" class="card p-8 text-center text-gray-600">Checking your access...</div>
+
+    <div id="app" class="hidden">
+      <!-- Overview numbers -->
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+        <div class="card p-4"><div class="text-xs text-gray-500">Members</div><div class="text-2xl font-bold" id="ov-members">–</div></div>
+        <div class="card p-4"><div class="text-xs text-gray-500">Waiting for review</div><div class="text-2xl font-bold text-amber-600" id="ov-pending">–</div></div>
+        <div class="card p-4"><div class="text-xs text-gray-500">Approved challenges</div><div class="text-2xl font-bold text-green-700" id="ov-approved">–</div></div>
+        <div class="card p-4"><div class="text-xs text-gray-500">Paper collected</div><div class="text-2xl font-bold" id="ov-paper">–</div></div>
+        <div class="card p-4"><div class="text-xs text-gray-500">Plastic collected</div><div class="text-2xl font-bold" id="ov-plastic">–</div></div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex flex-wrap gap-2 mb-6" role="tablist">
+        <button class="tab-btn px-4 py-2 rounded-full bg-white text-gray-700 text-sm font-medium" data-tab="photos" aria-selected="true">Photos</button>
+        <button class="tab-btn px-4 py-2 rounded-full bg-white text-gray-700 text-sm font-medium" data-tab="collections">Collections (kg)</button>
+        <button class="tab-btn px-4 py-2 rounded-full bg-white text-gray-700 text-sm font-medium" data-tab="feedback">Feedback</button>
+        <button class="tab-btn px-4 py-2 rounded-full bg-white text-gray-700 text-sm font-medium" data-tab="rewards">Rewards</button>
+        <button class="tab-btn px-4 py-2 rounded-full bg-white text-gray-700 text-sm font-medium" data-tab="people">Members &amp; newsletter</button>
+      </div>
+
+      <!-- Photos -->
+      <section data-panel="photos">
+        <div class="flex items-center gap-3 mb-4">
+          <label for="photo-filter" class="text-sm text-gray-600">Show</label>
+          <select id="photo-filter" class="rounded-lg border-gray-300 text-sm px-3 py-2">
+            <option value="pending">Waiting for review</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="all">All</option>
+          </select>
+          <button id="reload-photos" class="text-sm text-green-700 hover:underline"><i class="fas fa-sync-alt mr-1"></i>Reload</button>
+        </div>
+        <div id="photos" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- Collections -->
+      <section data-panel="collections" class="hidden">
+        <div class="card p-6 mb-6">
+          <h2 class="font-semibold text-gray-800 mb-1">Log a collection</h2>
+          <p class="text-sm text-gray-500 mb-4">Weigh what came out of the collection boxes and record it here. The homepage totals update immediately.</p>
+          <form id="collection-form" class="grid md:grid-cols-5 gap-3 items-end">
+            <div><label class="block text-xs text-gray-500 mb-1" for="c-date">Date</label><input id="c-date" type="date" required class="w-full rounded-lg border border-gray-300 px-3 py-2"></div>
+            <div><label class="block text-xs text-gray-500 mb-1" for="c-material">Material</label>
+              <select id="c-material" class="w-full rounded-lg border border-gray-300 px-3 py-2"><option value="paper">Paper</option><option value="plastic">Plastic</option><option value="other">Other</option></select></div>
+            <div><label class="block text-xs text-gray-500 mb-1" for="c-kg">Weight (kg)</label><input id="c-kg" type="number" step="0.1" min="0.1" required class="w-full rounded-lg border border-gray-300 px-3 py-2"></div>
+            <div><label class="block text-xs text-gray-500 mb-1" for="c-note">Note (where / who)</label><input id="c-note" type="text" maxlength="300" placeholder="School No. 1 box" class="w-full rounded-lg border border-gray-300 px-3 py-2"></div>
+            <button type="submit" id="c-submit" class="bg-green-600 text-white rounded-lg px-4 py-2 font-medium hover:bg-green-700">Add</button>
+          </form>
+        </div>
+        <div class="card overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-left text-gray-500 border-b"><tr><th class="p-3">Date</th><th class="p-3">Material</th><th class="p-3">kg</th><th class="p-3">Note</th><th class="p-3"></th></tr></thead>
+            <tbody id="collections"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Feedback -->
+      <section data-panel="feedback" class="hidden">
+        <p class="text-sm text-gray-500 mb-4">Turn on "Feature" to show a message in "What Our Community Says" on the homepage.</p>
+        <div id="feedback" class="space-y-3"></div>
+      </section>
+
+      <!-- Rewards -->
+      <section data-panel="rewards" class="hidden">
+        <p class="text-sm text-gray-500 mb-4">XP is taken when someone redeems. "Cancel" gives the XP back.</p>
+        <div class="card overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead class="text-left text-gray-500 border-b"><tr><th class="p-3">Date</th><th class="p-3">Member</th><th class="p-3">Reward</th><th class="p-3">Contact</th><th class="p-3">Status</th><th class="p-3"></th></tr></thead>
+            <tbody id="rewards"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- People -->
+      <section data-panel="people" class="hidden">
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="card p-6">
+            <h2 class="font-semibold text-gray-800 mb-4">Members</h2>
+            <div id="members" class="text-sm divide-y"></div>
+          </div>
+          <div class="card p-6">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="font-semibold text-gray-800">Newsletter subscribers</h2>
+              <button id="copy-emails" class="text-sm text-green-700 hover:underline"><i class="far fa-copy mr-1"></i>Copy all</button>
+            </div>
+            <div id="subscribers" class="text-sm divide-y"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import * as api from './api.js';
+    import { DEFAULT_XP_PER_CHALLENGE } from './config.js';
+    import { escapeHtml, formatDate, formatNumber, toast, withBusy, statusBadge } from './ui.js';
+
+    const $ = (id) => document.getElementById(id);
+    const loaded = {};
+    let subscriberEmails = [];
+
+    async function init() {
+      if (!api.isConfigured) {
+        $('gate').textContent = 'Add your Supabase settings in config.js first.';
+        return;
+      }
+      let profile = null;
+      try { profile = await api.getMyProfile(); } catch (e) { /* handled below */ }
+      if (!profile) {
+        $('gate').innerHTML = 'Please <a href="index.html" class="text-green-700 underline">log in on the homepage</a> first, then come back to this page.';
+        return;
+      }
+      if (!profile.is_admin) {
+        $('gate').innerHTML = 'This page is only for GreenPledge admins. <a href="index.html" class="text-green-700 underline">Back to the homepage</a>';
+        return;
+      }
+      $('admin-name').textContent = profile.name;
+      $('gate').classList.add('hidden');
+      $('app').classList.remove('hidden');
+      $('c-date').valueAsDate = new Date();
+      setupEvents();
+      loadOverview();
+      openTab('photos');
+    }
+
+    async function loadOverview() {
+      try {
+        const [stats, pending] = await Promise.all([api.getPublicStats(), api.admin.submissions('pending')]);
+        $('ov-members').textContent = formatNumber(stats.members);
+        $('ov-approved').textContent = formatNumber(stats.approved_challenges);
+        $('ov-paper').textContent = formatNumber(stats.paper_kg) + ' kg';
+        $('ov-plastic').textContent = formatNumber(stats.plastic_kg) + ' kg';
+        $('ov-pending').textContent = formatNumber(pending.length);
+      } catch (e) {
+        toast(api.friendlyError(e), 'error');
+      }
+    }
+
+    function openTab(name) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === name)));
+      document.querySelectorAll('[data-panel]').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== name));
+      const loaders = { photos: loadPhotos, collections: loadCollections, feedback: loadFeedback, rewards: loadRewards, people: loadPeople };
+      if (!loaded[name]) { loaded[name] = true; loaders[name](); }
+    }
+
+    // ---------------------------------------------------------------- photos
+    async function loadPhotos() {
+      const box = $('photos');
+      box.innerHTML = '<p class="text-gray-500">Loading...</p>';
+      try {
+        const rows = await api.admin.submissions($('photo-filter').value);
+        if (!rows.length) {
+          box.innerHTML = '<div class="card p-8 text-center text-gray-500 sm:col-span-2 lg:col-span-3">Nothing here. 🎉</div>';
+          return;
+        }
+        const urls = await api.photoUrls(rows.map(r => r.photo_path));
+        box.innerHTML = '';
+        rows.forEach(r => box.appendChild(photoCard(r, urls[r.photo_path])));
+      } catch (e) {
+        box.innerHTML = `<p class="text-red-600">${escapeHtml(api.friendlyError(e))}</p>`;
+      }
+    }
+
+    function photoCard(r, url) {
+      const el = document.createElement('div');
+      el.className = 'card overflow-hidden flex flex-col';
+      el.innerHTML = `
+        ${url ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener"><img src="${escapeHtml(url)}" alt="Proof photo" class="w-full h-56 object-cover bg-gray-100" loading="lazy"></a>`
+              : '<div class="w-full h-56 bg-gray-100 flex items-center justify-center text-gray-400">Photo missing</div>'}
+        <div class="p-4 flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-gray-800">${escapeHtml(r.profiles ? r.profiles.name : 'Unknown')}</span>
+            ${statusBadge[r.status] || ''}
+          </div>
+          <p class="text-sm text-gray-700 mb-1">${escapeHtml(r.challenge)}</p>
+          <p class="text-xs text-gray-500 mb-4">${new Date(r.created_at).toLocaleString()}${r.status === 'approved' ? ` · +${r.xp_awarded} XP` : ''}</p>
+          <div class="mt-auto flex items-center gap-2">
+            <input type="number" min="0" max="100" value="${r.status === 'approved' ? r.xp_awarded : DEFAULT_XP_PER_CHALLENGE}" class="xp w-20 rounded-lg border border-gray-300 px-2 py-1.5 text-sm" aria-label="XP to give">
+            <span class="text-xs text-gray-500">XP</span>
+            <button class="approve ml-auto bg-green-600 text-white rounded-lg px-3 py-1.5 text-sm hover:bg-green-700"><i class="fas fa-check mr-1"></i>Approve</button>
+            <button class="reject bg-white border border-red-300 text-red-600 rounded-lg px-3 py-1.5 text-sm hover:bg-red-50"><i class="fas fa-times mr-1"></i>Reject</button>
+          </div>
+        </div>`;
+      const review = async (approve, button) => {
+        const points = parseInt(el.querySelector('.xp').value, 10) || 0;
+        await withBusy(button, '...', async () => {
+          try {
+            await api.admin.review(r.id, approve, points);
+            toast(approve ? `Approved: +${points} XP for ${r.profiles ? r.profiles.name : 'member'}` : 'Rejected');
+            if ($('photo-filter').value === 'pending') {
+              el.remove();
+              if (!$('photos').children.length) loadPhotos();
+            } else {
+              loadPhotos();
+            }
+            loadOverview();
+          } catch (e) {
+            toast(api.friendlyError(e), 'error');
+          }
+        });
+      };
+      el.querySelector('.approve').addEventListener('click', (e) => review(true, e.currentTarget));
+      el.querySelector('.reject').addEventListener('click', (e) => review(false, e.currentTarget));
+      return el;
+    }
+
+    // ---------------------------------------------------------------- collections
+    async function loadCollections() {
+      const body = $('collections');
+      try {
+        const rows = await api.admin.collections();
+        if (!rows.length) {
+          body.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-gray-500">No collections logged yet.</td></tr>';
+          return;
+        }
+        body.innerHTML = rows.map(r => `
+          <tr class="border-b last:border-0">
+            <td class="p-3">${formatDate(r.collected_on)}</td>
+            <td class="p-3 capitalize">${escapeHtml(r.material)}</td>
+            <td class="p-3 font-medium">${formatNumber(r.kg)}</td>
+            <td class="p-3 text-gray-600">${escapeHtml(r.note || '')}</td>
+            <td class="p-3 text-right"><button data-id="${r.id}" class="del-collection text-red-500 hover:text-red-700" title="Delete"><i class="fas fa-trash"></i></button></td>
+          </tr>`).join('');
+        body.querySelectorAll('.del-collection').forEach(b => b.addEventListener('click', async () => {
+          if (!confirm('Delete this entry?')) return;
+          try {
+            await api.admin.deleteCollection(Number(b.dataset.id));
+            loadCollections(); loadOverview();
+          } catch (e) { toast(api.friendlyError(e), 'error'); }
+        }));
+      } catch (e) {
+        body.innerHTML = `<tr><td colspan="5" class="p-4 text-red-600">${escapeHtml(api.friendlyError(e))}</td></tr>`;
+      }
+    }
+
+    async function addCollection(e) {
+      e.preventDefault();
+      const kg = parseFloat($('c-kg').value);
+      if (!(kg > 0)) return toast('Enter a weight above 0.', 'error');
+      await withBusy($('c-submit'), '...', async () => {
+        try {
+          await api.admin.addCollection({
+            collected_on: $('c-date').value,
+            material: $('c-material').value,
+            kg,
+            note: $('c-note').value.trim() || null
+          });
+          $('c-kg').value = ''; $('c-note').value = '';
+          toast(`Logged ${kg} kg`);
+          loadCollections(); loadOverview();
+        } catch (err) { toast(api.friendlyError(err), 'error'); }
+      });
+    }
+
+    // ---------------------------------------------------------------- feedback
+    async function loadFeedback() {
+      const box = $('feedback');
+      try {
+        const rows = await api.admin.feedback();
+        if (!rows.length) { box.innerHTML = '<div class="card p-6 text-center text-gray-500">No feedback yet.</div>'; return; }
+        box.innerHTML = '';
+        rows.forEach(r => {
+          const el = document.createElement('div');
+          el.className = 'card p-4 flex gap-4 items-start';
+          el.innerHTML = `
+            <div class="flex-1">
+              <p class="text-gray-800 whitespace-pre-line">${escapeHtml(r.message)}</p>
+              <p class="text-xs text-gray-500 mt-2">${escapeHtml(r.name || (r.profiles && r.profiles.name) || 'Guest')} · ${formatDate(r.created_at)}</p>
+            </div>
+            <label class="flex items-center gap-2 text-sm whitespace-nowrap"><input type="checkbox" class="feature" ${r.is_public ? 'checked' : ''}> Feature</label>
+            <button class="del text-red-500 hover:text-red-700" title="Delete"><i class="fas fa-trash"></i></button>`;
+          el.querySelector('.feature').addEventListener('change', async (ev) => {
+            try {
+              await api.admin.setFeedbackPublic(r.id, ev.target.checked);
+              toast(ev.target.checked ? 'Now shown on the homepage' : 'Removed from the homepage');
+            } catch (e) { ev.target.checked = !ev.target.checked; toast(api.friendlyError(e), 'error'); }
+          });
+          el.querySelector('.del').addEventListener('click', async () => {
+            if (!confirm('Delete this feedback?')) return;
+            try { await api.admin.deleteFeedback(r.id); el.remove(); } catch (e) { toast(api.friendlyError(e), 'error'); }
+          });
+          box.appendChild(el);
+        });
+      } catch (e) {
+        box.innerHTML = `<p class="text-red-600">${escapeHtml(api.friendlyError(e))}</p>`;
+      }
+    }
+
+    // ---------------------------------------------------------------- rewards
+    async function loadRewards() {
+      const body = $('rewards');
+      try {
+        const rows = await api.admin.rewardRequests();
+        if (!rows.length) { body.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-gray-500">No reward requests yet.</td></tr>'; return; }
+        body.innerHTML = rows.map(r => `
+          <tr class="border-b last:border-0">
+            <td class="p-3">${formatDate(r.created_at)}</td>
+            <td class="p-3">${escapeHtml(r.profiles ? r.profiles.name : '')}</td>
+            <td class="p-3">${escapeHtml(r.reward)} <span class="text-gray-400">(${r.points} XP)</span></td>
+            <td class="p-3">${escapeHtml(r.contact || '')}</td>
+            <td class="p-3">${statusBadge[r.status] || ''}</td>
+            <td class="p-3 text-right whitespace-nowrap">${r.status === 'requested' ? `
+              <button data-id="${r.id}" class="sent text-green-700 hover:underline mr-3">Mark sent</button>
+              <button data-id="${r.id}" class="cancel text-red-600 hover:underline">Cancel</button>` : ''}</td>
+          </tr>`).join('');
+        body.querySelectorAll('.sent').forEach(b => b.addEventListener('click', async () => {
+          try { await api.admin.markRewardSent(Number(b.dataset.id)); loadRewards(); } catch (e) { toast(api.friendlyError(e), 'error'); }
+        }));
+        body.querySelectorAll('.cancel').forEach(b => b.addEventListener('click', async () => {
+          if (!confirm('Cancel and give the XP back?')) return;
+          try { await api.admin.cancelReward(Number(b.dataset.id)); loadRewards(); } catch (e) { toast(api.friendlyError(e), 'error'); }
+        }));
+      } catch (e) {
+        body.innerHTML = `<tr><td colspan="6" class="p-4 text-red-600">${escapeHtml(api.friendlyError(e))}</td></tr>`;
+      }
+    }
+
+    // ---------------------------------------------------------------- people
+    async function loadPeople() {
+      try {
+        const [members, subs] = await Promise.all([api.admin.members(), api.admin.subscribers()]);
+        $('members').innerHTML = members.length ? members.map(m => `
+          <div class="py-2 flex justify-between"><span>${escapeHtml(m.name)}${m.is_admin ? ' <span class="text-xs text-green-700">(admin)</span>' : ''}</span>
+          <span class="text-gray-500">${formatNumber(m.xp)} XP · joined ${formatDate(m.created_at)}</span></div>`).join('')
+          : '<p class="text-gray-500">No members yet.</p>';
+        subscriberEmails = subs.map(s => s.email);
+        $('subscribers').innerHTML = subs.length ? subs.map(s => `
+          <div class="py-2 flex justify-between"><span>${escapeHtml(s.email)}</span><span class="text-gray-500">${formatDate(s.created_at)}</span></div>`).join('')
+          : '<p class="text-gray-500">No subscribers yet.</p>';
+      } catch (e) {
+        toast(api.friendlyError(e), 'error');
+      }
+    }
+
+    function setupEvents() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => openTab(b.dataset.tab)));
+      $('photo-filter').addEventListener('change', loadPhotos);
+      $('reload-photos').addEventListener('click', () => { loadPhotos(); loadOverview(); });
+      $('collection-form').addEventListener('submit', addCollection);
+      $('copy-emails').addEventListener('click', async () => {
+        if (!subscriberEmails.length) return toast('No emails to copy.', 'info');
+        try { await navigator.clipboard.writeText(subscriberEmails.join(', ')); toast(`Copied ${subscriberEmails.length} emails`); }
+        catch (e) { toast('Could not copy. Select the emails manually.', 'error'); }
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>

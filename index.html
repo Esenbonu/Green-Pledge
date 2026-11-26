@@ -7,25 +7,16 @@
   <!-- SEO Meta Tags -->
   <meta name="description" content="Join GreenPledge to take daily eco-friendly challenges and make a big impact on the planet with small actions.">
   <meta name="keywords" content="sustainability, eco-friendly, daily challenges, green living, environment">
-  <meta name="author" content="GreenPledge Team">
+  <meta name="author" content="Nozima Sotiboldiyeva">
   <!-- Open Graph for Social Sharing -->
   <meta property="og:title" content="GreenPledge - Small Actions, Big Impact">
   <meta property="og:description" content="Transform your daily habits with micro-actions that create macro impact for our planet.">
-  <meta property="og:image" content="path/to/og-image.jpg">
-  <meta property="og:url" content="https://yourwebsite.com">
+  <meta property="og:image" content="https://esenbonu.github.io/Green-Pledge/badge.jpg">
+  <meta property="og:url" content="https://esenbonu.github.io/Green-Pledge/">
   <meta property="og:type" content="website">
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=YOUR_GA_ID"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'YOUR_GA_ID');
-  </script>
   <script defer src="https://cdn.tailwindcss.com?plugins=forms,typography,aspect-ratio,line-clamp"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/2.4.1/purify.min.js"></script>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
 
@@ -337,7 +328,7 @@
         <div class="p-8">
           <div class="flex justify-between items-center mb-6">
             <h1 id="modal-login-title" class="text-2xl font-bold text-gray-800">Welcome Back</h1>
-            <button id="close-auth-modal" class="text-gray-500 hover:text-gray-700 transition-colors">
+            <button id="close-auth-modal" aria-label="Close" class="text-gray-500 hover:text-gray-700 transition-colors">
               <i class="fas fa-times text-xl"></i>
             </button>
           </div>
@@ -369,7 +360,7 @@
                 <input id="modal-remember-me" type="checkbox" class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
                 <label for="modal-remember-me" class="ml-2 block text-sm text-gray-700">Remember me</label>
               </div>
-              <a href="#" class="text-sm text-green-600 hover:text-green-800">Forgot password?</a>
+              <a href="#" id="forgot-password" class="text-sm text-green-600 hover:text-green-800">Forgot password?</a>
             </div>
             <button 
               id="login-submit"
@@ -389,7 +380,7 @@
         <div class="p-8">
           <div class="flex justify-between items-center mb-6">
             <h1 id="modal-signup-title" class="text-2xl font-bold text-gray-800">Join GreenPledge</h1>
-            <button id="close-auth-signup" class="text-gray-500 hover:text-gray-700 transition-colors">
+            <button id="close-auth-signup" aria-label="Close" class="text-gray-500 hover:text-gray-700 transition-colors">
               <i class="fas fa-times text-xl"></i>
             </button>
           </div>
@@ -443,7 +434,7 @@
             <div class="flex items-center">
               <input id="modal-accept-terms" type="checkbox" required class="h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
               <label for="modal-accept-terms" class="ml-2 block text-sm text-gray-700">
-                I agree to the <a href="#" class="text-green-600 hover:text-green-800">Terms</a> and <a href="#" class="text-green-600 hover:text-green-800">Privacy Policy</a>
+                I agree to the <a href="privacy.html" target="_blank" class="text-green-600 hover:text-green-800">Privacy Policy</a>
               </label>
             </div>
             <button 
@@ -469,12 +460,12 @@
         <div class="p-8">
           <div class="flex justify-between items-center mb-6">
             <h1 id="photo-upload-title" class="text-2xl font-bold text-gray-800">Upload Proof</h1>
-            <button id="close-photo-upload-modal" class="text-gray-500 hover:text-gray-700 transition-colors">
+            <button id="close-photo-upload-modal" aria-label="Close" class="text-gray-500 hover:text-gray-700 transition-colors">
               <i class="fas fa-times text-xl"></i>
             </button>
           </div>
           <div class="space-y-4">
-            <p class="text-gray-600">Please upload a photo to prove you completed the challenge.</p>
+            <p class="text-gray-600">Upload a photo that shows you completed <strong id="photo-challenge-name">the challenge</strong>. Our team checks every photo, and you get your XP once it is approved.</p>
             <div>
               <input 
                 type="file" 
@@ -515,7 +506,7 @@
           <span class="text-lg font-bold text-gray-800 nav-logo-text">GreenPledge</span>
         </div>
 
-        <button id="mobile-menu-toggle" class="md:hidden text-gray-800 nav-button">
+        <button id="mobile-menu-toggle" aria-label="Open menu" class="md:hidden text-gray-800 nav-button">
           <i class="fas fa-bars text-xl"></i>
         </button>
 
@@ -524,7 +515,7 @@
           <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="challenges-section">Challenges</a>
           <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="community-section">Community</a>
           <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="rewards-section">Rewards</a>
-          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link">About</a>
+          <a href="#about-section" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="about-section">About</a>
         </div>
 
         <div class="hidden md:flex items-center space-x-3">
@@ -548,7 +539,7 @@
 
       <!-- Mobile Menu -->
       <div id="mobile-menu" class="md:hidden fixed top-0 right-0 h-full w-64 bg-white p-6 transform translate-x-full transition-transform duration-300">
-        <button id="mobile-menu-close" class="text-gray-800 mb-6 nav-button">
+        <button id="mobile-menu-close" aria-label="Close menu" class="text-gray-800 mb-6 nav-button">
           <i class="fas fa-times text-xl"></i>
         </button>
         <div class="flex flex-col space-y-4">
@@ -556,7 +547,7 @@
           <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="challenges-section">Challenges</a>
           <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="community-section">Community</a>
           <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="rewards-section">Rewards</a>
-          <a href="#" class="text-gray-800 hover:text-green-500 transition-colors nav-link">About</a>
+          <a href="#about-section" class="text-gray-800 hover:text-green-500 transition-colors nav-link" data-target="about-section">About</a>
           <div id="mobile-user-stats" class="hidden text-gray-800 text-sm mb-2">
             <span id="mobile-nav-user-name" class="block mb-1"></span>
           </div>
@@ -591,28 +582,29 @@
         <button id="cta-signup" class="flat-btn">
           Start Your Journey
         </button>
-        <button class="flat-btn-secondary">
+        <a href="#about-section" class="flat-btn-secondary nav-link" data-target="about-section">
           Learn More
-        </button>
+        </a>
       </div>
-      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6" id="impact-stats">
         <div class="card text-center">
-          <div class="text-2xl font-bold text-gray-800">37+</div>
+          <div class="text-2xl font-bold text-gray-800" id="stat-members">–</div>
           <div class="text-sm text-gray-600">Community Members</div>
         </div>
         <div class="card text-center">
-          <div class="text-2xl font-bold text-gray-800">63+</div>
-          <div class="text-sm text-gray-600">Challenges Completed</div>
+          <div class="text-2xl font-bold text-gray-800" id="stat-challenges">–</div>
+          <div class="text-sm text-gray-600">Photo-Verified Challenges</div>
         </div>
         <div class="card text-center">
-          <div class="text-2xl font-bold text-gray-800">0,3+</div>
-          <div class="text-sm text-gray-600">Tons of CO₂ Reduced</div>
+          <div class="text-2xl font-bold text-gray-800" id="stat-paper">–</div>
+          <div class="text-sm text-gray-600">kg of Paper Collected</div>
         </div>
         <div class="card text-center">
-          <div class="text-2xl font-bold text-gray-800">17+</div>
-          <div class="text-sm text-gray-600">Trees Protected</div>
+          <div class="text-2xl font-bold text-gray-800" id="stat-plastic">–</div>
+          <div class="text-sm text-gray-600">kg of Plastic Collected</div>
         </div>
       </div>
+      <p class="text-xs text-gray-500 mt-3">Live numbers from our database. Collected weights are logged after each collection-box pickup.</p>
     </div>
   </section>
 
@@ -637,11 +629,14 @@
             <i class="fas fa-trophy mr-2"></i> Challenge Completed!
           </div>
           <div class="mt-4 flex space-x-4">
-            <a href="https://twitter.com/intent/tweet?text=I just completed a challenge on GreenPledge! 🌱 Join me: yourwebsite.com" target="_blank" class="social-icon text-gray-600">
+            <a href="https://twitter.com/intent/tweet?text=I%20just%20completed%20a%20challenge%20on%20GreenPledge!%20%F0%9F%8C%B1%20Join%20me%3A%20https%3A%2F%2Fesenbonu.github.io%2FGreen-Pledge%2F" rel="noopener" target="_blank" class="social-icon text-gray-600">
               <i class="fab fa-twitter"></i>
             </a>
-            <a href="https://www.facebook.com/sharer/sharer.php?u=yourwebsite.com" target="_blank" class="social-icon text-gray-600">
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fesenbonu.github.io%2FGreen-Pledge%2F" rel="noopener" target="_blank" class="social-icon text-gray-600">
               <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://t.me/share/url?url=https%3A%2F%2Fesenbonu.github.io%2FGreen-Pledge%2F&text=Join%20me%20on%20GreenPledge%20%F0%9F%8C%B1" target="_blank" rel="noopener" class="social-icon text-gray-600" aria-label="Share on Telegram">
+              <i class="fab fa-telegram-plane"></i>
             </a>
           </div>
         </div>
@@ -671,9 +666,6 @@
         <p class="text-gray-600 mb-6">
           Recycling one ton of paper saves 17 trees, 7,000 gallons of water, and 4,000 kilowatt hours of electricity.
         </p>
-        <button class="text-green-600 font-medium flex items-center hover:scale-105 transition-transform">
-          Learn More <i class="fas fa-arrow-right ml-2"></i>
-        </button>
       </div>
       <div class="card">
         <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 mb-6">
@@ -683,9 +675,6 @@
         <p class="text-gray-600 mb-6">
           Turning off the tap while brushing your teeth can save up to 8 gallons of water per day, that's 200 gallons per month!
         </p>
-        <button class="text-green-600 font-medium flex items-center hover:scale-105 transition-transform">
-          Learn More <i class="fas fa-arrow-right ml-2"></i>
-        </button>
       </div>
       <div class="card">
         <div class="w-16 h-16 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 mb-6">
@@ -695,9 +684,6 @@
         <p class="text-gray-600 mb-6">
           LED bulbs use 75% less energy and last 25 times longer than incandescent lighting, saving money and resources.
         </p>
-        <button class="text-green-600 font-medium flex items-center hover:scale-105 transition-transform">
-          Learn More <i class="fas fa-arrow-right ml-2"></i>
-        </button>
       </div>
     </div>
   </section>
@@ -706,74 +692,37 @@
   <section id="community-section" class="max-w-7xl mx-auto mb-20 py-20">
     <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">What Our Community Says</h2>
     <div class="relative">
-      <button id="scroll-left" class="scroll-btn absolute left-0 top-1/2 transform -translate-y-1/2 z-10">
+      <button id="scroll-left" aria-label="Previous stories" class="scroll-btn absolute left-0 top-1/2 transform -translate-y-1/2 z-10">
         <i class="fas fa-chevron-left"></i>
       </button>
       <div id="testimonials-container" class="testimonials-container">
-        <div class="testimonial-card card">
-          <p class="text-gray-600 italic mb-6">"This website helped me reduce my water usage by 30%! The daily challenges make sustainability so easy."</p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 rounded-full bg-green-600 flex items-center justify-center text-white font-bold mr-3">A</div>
-            <div>
-              <h4 class="font-bold text-gray-800">Abdurashid</h4>
-              <p class="text-sm text-gray-500">Member since 2023</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card card">
-          <p class="text-gray-600 italic mb-6">"I never knew small changes could make such a difference. GreenPledge opened my eyes to eco-friendly living!"</p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 rounded-full bg-amber-500 flex items-center justify-center text-white font-bold mr-3">S</div>
-            <div>
-              <h4 class="font-bold text-gray-800">Nozima</h4>
-              <p class="text-sm text-gray-500">Member since 2022</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card card">
-          <p class="text-gray-600 italic mb-6">"The community challenges are so motivating. I've saved 100kg of CO₂ thanks to GreenPledge!"</p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 rounded-full bg-blue-500 flex items-center justify-center text-white font-bold mr-3">M</div>
-            <div>
-              <h4 class="font-bold text-gray-800">Sardor</h4>
-              <p class="text-sm text-gray-500">Member since 2024</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card card">
-          <p class="text-gray-600 italic mb-6">"GreenPledge made me rethink my daily habits. Now I’m more conscious about my carbon footprint!"</p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold mr-3">K</div>
-            <div>
-              <h4 class="font-bold text-gray-800">Kamila</h4>
-              <p class="text-sm text-gray-500">Member since 2023</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card card">
-          <p class="text-gray-600 italic mb-6">"Thanks to GreenPledge, I’ve cut down on single-use plastics and feel great about my impact!"</p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 rounded-full bg-red-500 flex items-center justify-center text-white font-bold mr-3">J</div>
-            <div>
-              <h4 class="font-bold text-gray-800">Jasur</h4>
-              <p class="text-sm text-gray-500">Member since 2021</p>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card card">
-          <p class="text-gray-600 italic mb-6">"The tips and challenges are practical and fun. I’ve learned so much about sustainability!"</p>
-          <div class="flex items-center">
-            <div class="w-10 h-10 rounded-full bg-teal-500 flex items-center justify-center text-white font-bold mr-3">Z</div>
-            <div>
-              <h4 class="font-bold text-gray-800">Zarina</h4>
-              <p class="text-sm text-gray-500">Member since 2024</p>
-            </div>
-          </div>
+        <div class="testimonial-card card" id="testimonials-empty">
+          <p class="text-gray-600 mb-4">No community stories yet. Be the first! Use the feedback box at the bottom of the page, and we will feature the best ones here.</p>
+          <a href="#feedback-text" class="text-green-600 font-medium">Share your story <i class="fas fa-arrow-down ml-1"></i></a>
         </div>
       </div>
-      <button id="scroll-right" class="scroll-btn absolute right-0 top-1/2 transform -translate-y-1/2 z-10">
+      <button id="scroll-right" aria-label="Next stories" class="scroll-btn absolute right-0 top-1/2 transform -translate-y-1/2 z-10">
         <i class="fas fa-chevron-right"></i>
       </button>
+    </div>
+  </section>
+
+  <!-- Leaderboard Section -->
+  <section id="leaderboard-section" class="max-w-4xl mx-auto mb-20 py-10">
+    <h2 class="text-4xl font-bold text-center text-gray-800 mb-4">Top Eco Warriors</h2>
+    <p class="text-center text-gray-600 mb-10">Ranked by XP from photo-verified challenges.</p>
+    <div id="eco-warriors-list" class="grid md:grid-cols-3 gap-6">
+      <div class="card text-center text-gray-500 md:col-span-3">Loading...</div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about-section" class="max-w-4xl mx-auto mb-20 py-10">
+    <div class="card">
+      <h2 class="text-3xl font-bold text-gray-800 mb-4">About GreenPledge</h2>
+      <p class="text-gray-600 mb-4">GreenPledge started at Specialized Boarding School No. 1 in Gulistan, Uzbekistan, as a paper collection system. The first proposal was rejected, so we redesigned it, and the collection boxes are now part of school life. Experiments with turning banana peels into bioplastic grew out of the same project.</p>
+      <p class="text-gray-600 mb-4">This website takes the idea beyond one school. Pick a daily challenge, do it, upload a photo as proof, and earn XP once our team verifies it. The numbers at the top of the page are real and update live.</p>
+      <p class="text-gray-600">Founded by Nozima Sotiboldiyeva. Want to set up a collection box at your school? Write to us in the chat (bottom right) or the feedback box below.</p>
     </div>
   </section>
 
@@ -787,6 +736,7 @@
           <i class="fas fa-sync-alt mr-2"></i> Refresh XP
         </button>
       </div>
+      <p class="text-sm text-gray-500 mb-4">When you redeem, your XP is reserved and we contact you to deliver the reward. Physical rewards are currently delivered in Gulistan and Tashkent.</p>
       <div class="rewards-table-container">
         <table>
           <thead>
@@ -843,54 +793,44 @@
         <div>
           <h3 class="text-lg font-bold text-gray-800 mb-4">GreenPledge</h3>
           <p class="text-gray-600 mb-4">Making sustainability simple, one day at a time.</p>
-          <div class="flex space-x-4">
-            <a href="#" class="social-icon text-gray-600"><i class="fab fa-twitter"></i></a>
-            <a href="#" class="social-icon text-gray-600"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social-icon text-gray-600"><i class="fab fa-facebook-f"></i></a>
-          </div>
         </div>
         <div>
           <h3 class="text-lg font-bold text-gray-800 mb-4">Resources</h3>
           <ul class="space-y-2">
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Eco Tips</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Challenge Archive</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Carbon Calculator</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Educational Materials</a></li>
+            <li><a href="#facts-section" class="text-gray-600 hover:text-green-600">Eco Tips</a></li>
+            <li><a href="#challenges-section" class="text-gray-600 hover:text-green-600">Daily Challenge</a></li>
+                        <li><a href="#leaderboard-section" class="text-gray-600 hover:text-green-600">Leaderboard</a></li>
           </ul>
         </div>
         <div>
           <h3 class="text-lg font-bold text-gray-800 mb-4">About</h3>
           <ul class="space-y-2">
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Our Mission</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">The Team</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Partners</a></li>
-            <li><a href="#" class="text-gray-600 hover:text-green-600">Press</a></li>
-          </ul>
+            <li><a href="#about-section" class="text-gray-600 hover:text-green-600">Our Story</a></li>
+                                              </ul>
         </div>
         <div>
           <h3 class="text-lg font-bold text-gray-800 mb-4">Get Updates</h3>
           <p class="text-gray-600 mb-4">Join our newsletter for weekly eco-tips</p>
           <div class="flex">
             <input type="email" id="newsletter-email" placeholder="Your email" class="px-4 py-2 rounded-l-lg border border-r-0 border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent w-full">
-            <button id="newsletter-submit" class="px-4 py-2 bg-green-600 text-white rounded-r-lg hover:bg-green-700 transition-colors">
+            <button id="newsletter-submit" aria-label="Subscribe" class="px-4 py-2 bg-green-600 text-white rounded-r-lg hover:bg-green-700 transition-colors">
               <i class="fas fa-paper-plane"></i>
             </button>
           </div>
         </div>
         <div>
           <h3 class="text-lg font-bold text-gray-800 mb-4">Feedback</h3>
-          <div id="feedback-form" class="space-y-4">
-            <textarea id="feedback-text" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Share your thoughts..."></textarea>
-            <button type="submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">Submit</button>
-          </div>
+          <form id="feedback-form" class="space-y-4">
+            <textarea id="feedback-text" maxlength="1000" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500" placeholder="Share your thoughts or your GreenPledge story..."></textarea>
+            <button type="submit" id="feedback-submit" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors">Submit</button>
+          </form>
         </div>
       </div>
       <div class="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center">
-        <p class="text-gray-500 text-sm mb-4 md:mb-0">© 2025 GreenPledge. All rights reserved.</p>
+        <p class="text-gray-500 text-sm mb-4 md:mb-0">© <span id="year">2026</span> GreenPledge. All rights reserved.</p>
         <div class="flex space-x-6">
-          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Privacy Policy</a>
-          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Terms of Service</a>
-          <a href="#" class="text-gray-500 hover:text-green-600 text-sm">Contact Us</a>
+          <a href="privacy.html" class="text-gray-500 hover:text-green-600 text-sm">Privacy Policy</a>
+          <a href="#feedback-form" class="text-gray-500 hover:text-green-600 text-sm">Contact Us</a>
         </div>
       </div>
     </div>
@@ -910,647 +850,499 @@
   </script>
 
   <script type="module">
-    import {
-      saveUser,
-      getUser,
-      saveSavedChallenges,
-      getSavedChallenges,
-      saveCompletedChallenges,
-      getCompletedChallenges,
-      saveXP,
-      getXP,
-      getRandomChallenge
-    } from './dataManager.js';
+    import * as api from './api.js';
+    import { getTodaysChallenge } from './challenges.js';
+    import { escapeHtml, formatNumber, formatDate, toast, withBusy } from './ui.js';
 
-    // App State
-    const state = {
-      currentUser: null,
-      isAuthenticated: false,
-      currentChallenge: null,
-      currentFact: null,
-      completedChallengesWithProof: [],
-    };
+    const $ = (id) => document.getElementById(id);
+    const state = { profile: null, challenge: null };
 
-    // DOM Elements
-    const authModal = document.getElementById('auth-modal');
-    const loginModal = document.getElementById('login-modal');
-    const signupModal = document.getElementById('signup-modal');
-    const closeAuthModal = document.getElementById('close-auth-modal');
-    const closeAuthSignup = document.getElementById('close-auth-signup');
-    const showModalSignup = document.getElementById('show-modal-signup');
-    const showModalLogin = document.getElementById('show-modal-login');
-    const loginButton = document.getElementById('login-button');
-    const signupButton = document.getElementById('signup-button');
-    const profileButton = document.getElementById('profile-button');
-    const logoutButton = document.getElementById('logout-button');
-    const mobileLoginButton = document.getElementById('mobile-login-button');
-    const mobileSignupButton = document.getElementById('mobile-signup-button');
-    const mobileProfileButton = document.getElementById('mobile-profile-button');
-    const mobileLogoutButton = document.getElementById('mobile-logout-button');
-    const tryChallengeButton = document.getElementById('try-challenge-button');
-    const saveChallengeButton = document.getElementById('save-challenge-button');
-    const ctaSignupButton = document.getElementById('cta-signup');
-    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
-    const mobileMenuClose = document.getElementById('mobile-menu-close');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const loginSubmit = document.getElementById('login-submit');
-    const signupSubmit = document.getElementById('signup-submit');
-    const nav = document.querySelector('nav');
-    const featuredChallenge = document.getElementById('featured-challenge');
-    const challengeImpactText = document.getElementById('challenge-impact-text');
-    const newsletterSubmit = document.getElementById('newsletter-submit');
-    const newsletterEmail = document.getElementById('newsletter-email');
-    const scrollLeftBtn = document.getElementById('scroll-left');
-    const scrollRightBtn = document.getElementById('scroll-right');
-    const testimonialsContainer = document.getElementById('testimonials-container');
-    const feedbackForm = document.getElementById('feedback-form');
-    const feedbackText = document.getElementById('feedback-text');
-    const photoUploadModal = document.getElementById('photo-upload-modal');
-    const closePhotoUploadModal = document.getElementById('close-photo-upload-modal');
-    const challengePhotoInput = document.getElementById('challenge-photo');
-    const photoPreviewContainer = document.getElementById('photo-preview-container');
-    const photoPreview = document.getElementById('photo-preview');
-    const submitPhotoButton = document.getElementById('submit-photo');
-    const cancelPhotoButton = document.getElementById('cancel-photo');
-    const ecoWarriorsList = document.getElementById('eco-warriors-list');
-    const navUserName = document.getElementById('nav-user-name');
-    const mobileNavUserName = document.getElementById('mobile-nav-user-name');
-    const userXP = document.getElementById('user-xp');
-    const refreshXPButton = document.getElementById('refresh-xp');
-    const redeemButtons = document.querySelectorAll('.redeem-btn');
+    // ---------------------------------------------------------------- setup
+    function showConfigWarning() {
+      const bar = document.createElement('div');
+      bar.style.cssText = 'background:#fef3c7;color:#92400e;padding:10px 16px;text-align:center;font-size:14px;position:fixed;left:0;right:0;bottom:0;z-index:1500;box-shadow:0 -2px 8px rgba(0,0,0,.08);';
+      bar.textContent = 'Setup needed: add your Supabase URL and anon key in config.js to turn on accounts and photo uploads.';
+      document.body.prepend(bar);
+    }
 
-    // Initialize the app
-    function initApp() {
-      const loggedInUser = getUser();
-      if (loggedInUser) {
-        state.currentUser = loggedInUser;
-        state.isAuthenticated = true;
-
-        if (!state.currentUser.badge) {
-          const xp = getXP();
-          state.currentUser.badge = xp >= 100 ? "topWarrior" : "none";
-          saveUser(state.currentUser);
-        }
-
-        updateAuthUI();
-        displayUserNameWithBadge();
-        updateXP();
-      }
-      const storedCompletedChallenges = getCompletedChallengesWithProof();
-      if (storedCompletedChallenges) {
-        state.completedChallengesWithProof = storedCompletedChallenges;
-      }
-      generateDailyChallenge();
+    async function init() {
+      $('year').textContent = new Date().getFullYear();
+      showTodaysChallenge();
       setupEventListeners();
       updateTestimonialsScroll();
-      populateEcoWarriors();
-    }
 
-    // Update XP display
-    function updateXP() {
-      if (!state.isAuthenticated) {
-        userXP.textContent = "Login to see XP";
-        redeemButtons.forEach(button => {
-          button.disabled = true;
-        });
-        return;
-      }
-      const xp = getXP();
-      userXP.textContent = xp;
-      updateRedeemButtons(xp);
-    }
-
-    // Update redeem buttons based on XP
-    function updateRedeemButtons(xp) {
-      redeemButtons.forEach(button => {
-        const pointsRequired = parseInt(button.getAttribute('data-points'));
-        button.disabled = xp < pointsRequired;
-      });
-    }
-
-    // Handle reward redemption
-    function handleRedeem(e) {
-      if (!state.isAuthenticated) {
-        showLoginModal();
-        alert("Please log in to redeem rewards!");
-        return;
-      }
-      const button = e.target;
-      const pointsRequired = parseInt(button.getAttribute('data-points'));
-      const reward = button.getAttribute('data-reward');
-      let currentXP = getXP();
-
-      if (currentXP < pointsRequired) {
-        alert("You don't have enough XP to redeem this reward!");
+      if (!api.isConfigured) {
+        showConfigWarning();
+        renderAuth();
         return;
       }
 
-      // Deduct XP
-      currentXP -= pointsRequired;
-      saveXP(currentXP);
-      updateXP();
-
-      // Simulate reward redemption (in a real app, this would involve backend integration)
-      alert(`Congratulations! You've redeemed a ${reward}. We'll process your reward soon! 🌱`);
-      
-      // Log the redemption (for analytics or future tracking)
-      console.log(`User redeemed ${reward} for ${pointsRequired} XP`);
-
-      // Update badge status
-      state.currentUser.badge = currentXP >= 100 ? "topWarrior" : "none";
-      saveUser(state.currentUser);
-      displayUserNameWithBadge();
-      populateEcoWarriors();
-    }
-
-    // Generate a new daily challenge
-    function generateDailyChallenge() {
-      const { challenge, fact } = getRandomChallenge();
-      state.currentChallenge = challenge;
-      state.currentFact = fact;
-      featuredChallenge.textContent = challenge;
-      challengeImpactText.textContent = fact;
-      document.getElementById('challenge-completed').classList.add('hidden');
-    }
-
-    // Newsletter subscription handler
-    function handleNewsletterSubmit() {
-      const email = DOMPurify.sanitize(newsletterEmail.value);
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert('Please enter a valid email address.');
-        return;
-      }
-      alert('Thank you for subscribing to our newsletter! 🌱');
-      newsletterEmail.value = '';
-    }
-
-    // Trap focus in modal
-    function trapFocus(modal) {
-      const focusableElements = modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
-      const firstElement = focusableElements[0];
-      const lastElement = focusableElements[focusableElements.length - 1];
-
-      modal.addEventListener('keydown', (e) => {
-        if (e.key === 'Tab') {
-          if (e.shiftKey && document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement.focus();
-          } else if (!e.shiftKey && document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement.focus();
-          }
+      api.onAuthChange(async (event) => {
+        if (event === 'PASSWORD_RECOVERY') {
+          await handlePasswordRecovery();
+        }
+        if (event === 'SIGNED_IN' || event === 'SIGNED_OUT' || event === 'USER_UPDATED') {
+          await refreshProfile();
         }
       });
+
+      await refreshProfile();
+      loadPublicData();
     }
 
-    // Show photo upload modal
+    async function refreshProfile() {
+      try {
+        state.profile = await api.getMyProfile();
+      } catch (e) {
+        state.profile = null;
+        console.error(e);
+      }
+      renderAuth();
+    }
+
+    function loadPublicData() {
+      loadStats();
+      loadLeaderboard();
+      loadTestimonials();
+    }
+
+    // ---------------------------------------------------------------- public data
+    async function loadStats() {
+      try {
+        const stats = await api.getPublicStats();
+        if (!stats) return;
+        $('stat-members').textContent = formatNumber(stats.members);
+        $('stat-challenges').textContent = formatNumber(stats.approved_challenges);
+        $('stat-paper').textContent = formatNumber(stats.paper_kg);
+        $('stat-plastic').textContent = formatNumber(stats.plastic_kg);
+      } catch (e) {
+        console.error('Could not load stats', e);
+      }
+    }
+
+    async function loadLeaderboard() {
+      const list = $('eco-warriors-list');
+      try {
+        const rows = await api.getLeaderboard(3);
+        if (!rows.length) {
+          list.innerHTML = '<div class="card text-center text-gray-500 md:col-span-3">No one has earned XP yet. Complete a challenge and claim first place!</div>';
+          return;
+        }
+        const places = ['🥇 1st Place', '🥈 2nd Place', '🥉 3rd Place'];
+        list.innerHTML = rows.map((row, i) => `
+          <div class="card text-center">
+            <h3 class="text-xl font-bold text-gray-800 mb-2">${places[i]}</h3>
+            <p class="text-gray-600">${escapeHtml(row.name)}${row.xp >= 100 ? ' <img src="badge.jpg" alt="Top Eco Warrior badge" class="badge-icon inline rounded-full">' : ''}</p>
+            <p class="text-green-600 font-semibold mt-1">${formatNumber(row.xp)} XP</p>
+          </div>`).join('');
+      } catch (e) {
+        list.innerHTML = '<div class="card text-center text-gray-500 md:col-span-3">Leaderboard is unavailable right now.</div>';
+      }
+    }
+
+    async function loadTestimonials() {
+      try {
+        const items = await api.listPublicFeedback(12);
+        if (!items.length) return;
+        const colors = ['bg-green-600', 'bg-amber-500', 'bg-blue-500', 'bg-purple-500', 'bg-teal-500', 'bg-red-500'];
+        $('testimonials-container').innerHTML = items.map((item, i) => {
+          const name = item.name || 'GreenPledge member';
+          return `
+            <div class="testimonial-card card">
+              <p class="text-gray-600 italic mb-6">"${escapeHtml(item.message)}"</p>
+              <div class="flex items-center">
+                <div class="w-10 h-10 rounded-full ${colors[i % colors.length]} flex items-center justify-center text-white font-bold mr-3">${escapeHtml(name.charAt(0).toUpperCase())}</div>
+                <div>
+                  <h4 class="font-bold text-gray-800">${escapeHtml(name)}</h4>
+                  <p class="text-sm text-gray-500">${formatDate(item.created_at)}</p>
+                </div>
+              </div>
+            </div>`;
+        }).join('');
+        updateTestimonialsScroll();
+      } catch (e) {
+        console.error('Could not load testimonials', e);
+      }
+    }
+
+    // ---------------------------------------------------------------- challenge
+    function showTodaysChallenge() {
+      state.challenge = getTodaysChallenge();
+      $('featured-challenge').textContent = state.challenge.challenge;
+      $('challenge-impact-text').textContent = state.challenge.fact;
+      $('challenge-completed').classList.add('hidden');
+    }
+
     function showPhotoUploadModal() {
-      photoUploadModal.classList.remove('opacity-0', 'pointer-events-none');
-      photoUploadModal.classList.add('opacity-100', 'pointer-events-auto');
-      trapFocus(photoUploadModal);
-      challengePhotoInput.focus();
+      $('photo-challenge-name').textContent = state.challenge.challenge;
+      const modal = $('photo-upload-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto');
+      trapFocus(modal);
+      $('challenge-photo').focus();
     }
 
-    // Close photo upload modal
-    function closePhotoUploadModalHandler() {
-      photoUploadModal.classList.remove('opacity-100', 'pointer-events-auto');
-      photoUploadModal.classList.add('opacity-0', 'pointer-events-none');
-      photoPreviewContainer.classList.add('hidden');
-      photoPreview.src = '';
-      challengePhotoInput.value = '';
+    function closePhotoUploadModal() {
+      const modal = $('photo-upload-modal');
+      modal.classList.remove('opacity-100', 'pointer-events-auto');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      $('photo-preview-container').classList.add('hidden');
+      $('photo-preview').src = '';
+      $('challenge-photo').value = '';
     }
 
-    // Handle photo upload and preview
-    function handlePhotoUpload() {
-      const file = challengePhotoInput.files[0];
-      if (file) {
-        if (!file.type.startsWith('image/')) {
-          alert('Please upload a valid image file.');
-          challengePhotoInput.value = '';
-          return;
-        }
-        if (file.size > 5 * 1024 * 1024) { // 5MB limit
-          alert('File size exceeds 5MB. Please upload a smaller image.');
-          challengePhotoInput.value = '';
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          photoPreview.src = e.target.result;
-          photoPreviewContainer.classList.remove('hidden');
-        };
-        reader.readAsDataURL(file);
+    function handlePhotoChosen() {
+      const file = $('challenge-photo').files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/') && !/\.(heic|heif)$/i.test(file.name)) {
+        toast('Please choose an image file.', 'error');
+        $('challenge-photo').value = '';
+        return;
       }
-    }
-
-    // Save completed challenge with photo proof
-    function saveCompletedChallengeWithProof(photoData) {
-      const challengeEntry = {
-        challenge: state.currentChallenge,
-        photo: photoData,
-        date: new Date().toISOString()
-      };
-      state.completedChallengesWithProof.push(challengeEntry);
-      localStorage.setItem('completedChallengesWithProof', JSON.stringify(state.completedChallengesWithProof));
-    }
-
-    // Retrieve completed challenges with proof
-    function getCompletedChallengesWithProof() {
-      const data = localStorage.getItem('completedChallengesWithProof');
-      return data ? JSON.parse(data) : [];
-    }
-
-    // Display user name with badge in navigation
-    function displayUserNameWithBadge() {
-      if (state.currentUser) {
-        navUserName.textContent = state.currentUser.name;
-        mobileNavUserName.textContent = state.currentUser.name;
-        if (state.currentUser.badge === "topWarrior") {
-          const badgeImg = document.createElement('img');
-          badgeImg.src = 'eco-badge.png';
-          badgeImg.alt = 'Top Eco Warrior Badge';
-          badgeImg.className = 'badge-icon';
-          navUserName.appendChild(badgeImg);
-
-          const mobileBadgeImg = document.createElement('img');
-          mobileBadgeImg.src = 'eco-badge.png';
-          mobileBadgeImg.alt = 'Top Eco Warrior Badge';
-          mobileBadgeImg.className = 'badge-icon';
-          mobileNavUserName.appendChild(mobileBadgeImg);
-        }
+      if (file.size > 15 * 1024 * 1024) {
+        toast('This photo is too large. Please choose one under 15 MB.', 'error');
+        $('challenge-photo').value = '';
+        return;
       }
+      $('photo-preview').src = URL.createObjectURL(file);
+      $('photo-preview-container').classList.remove('hidden');
     }
 
-    // Populate Top Eco Warriors
-    function populateEcoWarriors() {
-      const warriors = [
-        { name: state.currentUser ? state.currentUser.name : "Demo User", badge: state.currentUser ? state.currentUser.badge : "topWarrior", xp: state.currentUser ? getXP() : 150 },
-        { name: "EcoFan", badge: "topWarrior", xp: 120 },
-        { name: "GreenStar", badge: "topWarrior", xp: 100 },
-      ].sort((a, b) => b.xp - a.xp);
-
-      ecoWarriorsList.innerHTML = '';
-      warriors.forEach((warrior, index) => {
-        const place = index === 0 ? '🥇 1st Place' : index === 1 ? '🥈 2nd Place' : '🥉 3rd Place';
-        const warriorEl = document.createElement('div');
-        warriorEl.className = 'card text-center';
-        warriorEl.innerHTML = `
-          <h3 class="text-xl font-bold text-gray-800 mb-2">${place}</h3>
-          <p class="text-gray-600">
-            ${warrior.name}
-            ${warrior.badge === "topWarrior" ? '<img src="eco-badge.png" alt="Top Eco Warrior Badge" class="badge-icon inline" />' : ''}
-            - ${warrior.xp} XP
-          </p>
-        `;
-        ecoWarriorsList.appendChild(warriorEl);
+    async function handleSubmitProof() {
+      const file = $('challenge-photo').files[0];
+      if (!file) {
+        toast('Please choose a photo first.', 'error');
+        return;
+      }
+      await withBusy($('submit-photo'), 'Uploading...', async () => {
+        try {
+          await api.submitProof(file, state.challenge.challenge);
+          closePhotoUploadModal();
+          $('challenge-completed').classList.remove('hidden');
+          $('challenge-completed').innerHTML = '<i class="fas fa-hourglass-half mr-2"></i> Photo sent! You will get your XP once it is approved.';
+          toast('Photo sent for review 🌱 Check your profile to see its status.');
+        } catch (e) {
+          toast(api.friendlyError(e), 'error', 6000);
+        }
       });
     }
 
-    // Set up event listeners
-    function setupEventListeners() {
-      loginButton.addEventListener('click', showLoginModal);
-      signupButton.addEventListener('click', showSignupModal);
-      mobileLoginButton.addEventListener('click', showLoginModal);
-      mobileSignupButton.addEventListener('click', showSignupModal);
-      profileButton.addEventListener('click', () => {
-        window.location.href = 'profile.html';
-      });
-      mobileProfileButton.addEventListener('click', () => {
-        window.location.href = 'profile.html';
-      });
-      logoutButton.addEventListener('click', handleLogout);
-      mobileLogoutButton.addEventListener('click', handleLogout);
-
-      closeAuthModal.addEventListener('click', closeModal);
-      closeAuthSignup.addEventListener('click', closeModal);
-
-      authModal.addEventListener('click', (e) => {
-        if (e.target === authModal) {
-          closeModal();
-        }
-      });
-
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && authModal.classList.contains('active')) {
-          closeModal();
-        }
-        if (e.key === 'Escape' && photoUploadModal.classList.contains('opacity-100')) {
-          closePhotoUploadModalHandler();
-        }
-      });
-
-      showModalSignup.addEventListener('click', (e) => {
-        e.preventDefault();
-        showSignupModal();
-      });
-
-      showModalLogin.addEventListener('click', (e) => {
-        e.preventDefault();
+    async function handleSaveChallenge() {
+      if (!state.profile) {
         showLoginModal();
-      });
+        toast('Please log in to save challenges.', 'info');
+        return;
+      }
+      try {
+        const added = await api.saveChallenge(state.challenge.challenge);
+        toast(added ? 'Challenge saved to your profile 📌' : 'You already saved this challenge.', added ? 'success' : 'info');
+      } catch (e) {
+        toast(api.friendlyError(e), 'error');
+      }
+    }
 
-      loginSubmit.addEventListener('click', handleModalLogin);
-      signupSubmit.addEventListener('click', handleModalSignup);
+    // ---------------------------------------------------------------- rewards
+    function updateXP() {
+      const redeemButtons = document.querySelectorAll('.redeem-btn');
+      if (!state.profile) {
+        $('user-xp').textContent = 'Log in to see XP';
+        redeemButtons.forEach(b => { b.disabled = true; });
+        return;
+      }
+      $('user-xp').textContent = formatNumber(state.profile.xp);
+      redeemButtons.forEach(b => { b.disabled = state.profile.xp < parseInt(b.dataset.points, 10); });
+    }
 
-      ctaSignupButton.addEventListener('click', () => {
-        if (state.isAuthenticated) {
-          window.location.href = 'profile.html';
-        } else {
-          showSignupModal();
-        }
-      });
-
-      tryChallengeButton.addEventListener('click', () => {
-        if (!state.isAuthenticated) {
-          showLoginModal();
-          alert("Please log in to track your challenges!");
-          return;
-        }
-        showPhotoUploadModal();
-      });
-
-      closePhotoUploadModal.addEventListener('click', closePhotoUploadModalHandler);
-      cancelPhotoButton.addEventListener('click', closePhotoUploadModalHandler);
-
-      photoUploadModal.addEventListener('click', (e) => {
-        if (e.target === photoUploadModal) {
-          closePhotoUploadModalHandler();
-        }
-      });
-
-      challengePhotoInput.addEventListener('change', handlePhotoUpload);
-
-      submitPhotoButton.addEventListener('click', () => {
-        const file = challengePhotoInput.files[0];
-        if (!file) {
-          alert('Please upload a photo to submit proof.');
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const photoData = e.target.result;
-          saveCompletedChallengeWithProof(photoData);
-
-          let completedChallenges = getCompletedChallenges();
-          completedChallenges++;
-          saveCompletedChallenges(completedChallenges);
-
-          let xp = getXP();
-          xp += 10;
-          saveXP(xp);
-
-          state.currentUser.badge = xp >= 100 ? "topWarrior" : "none";
-          saveUser(state.currentUser);
-
-          document.getElementById('challenge-completed').classList.remove('hidden');
-          alert("Great job completing today's challenge! 🌱 You've earned 10 XP!");
-          gtag('event', 'challenge_completed', {
-            'event_category': 'Engagement',
-            'event_label': state.currentChallenge
-          });
-          updateAuthUI();
-          displayUserNameWithBadge();
-          populateEcoWarriors();
-          updateXP();
-          generateDailyChallenge();
-          closePhotoUploadModalHandler();
-        };
-        reader.readAsDataURL(file);
-      });
-
-      saveChallengeButton.addEventListener('click', () => {
-        if (!state.isAuthenticated) {
-          showLoginModal();
-          alert("Please log in to save challenges!");
-          return;
-        }
-        const savedChallenges = getSavedChallenges();
-        if (!savedChallenges.includes(state.currentChallenge)) {
-          savedChallenges.push(state.currentChallenge);
-          saveSavedChallenges(savedChallenges);
-          alert("Challenge saved to your profile! 📌");
-        } else {
-          alert("You've already saved this challenge!");
-        }
-      });
-
-      mobileMenuToggle.addEventListener('click', () => {
-        mobileMenu.classList.toggle('translate-x-full');
-      });
-
-      mobileMenuClose.addEventListener('click', () => {
-        mobileMenu.classList.add('translate-x-full');
-      });
-
-      document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', function(e) {
-          const targetId = link.getAttribute('data-target');
-          if (!targetId) return;
-          e.preventDefault();
-          const targetElement = document.getElementById(targetId);
-          if (targetElement) {
-            const headerHeight = nav.offsetHeight;
-            const targetPosition = targetElement.offsetTop - headerHeight;
-            window.scrollTo({
-              top: targetPosition,
-              behavior: 'smooth'
-            });
-            mobileMenu.classList.add('translate-x-full');
-          }
-        });
-      });
-
-      refreshXPButton.addEventListener('click', updateXP);
-
-      redeemButtons.forEach(button => {
-        button.addEventListener('click', handleRedeem);
-      });
-
-      newsletterSubmit.addEventListener('click', handleNewsletterSubmit);
-
-      scrollLeftBtn.addEventListener('click', () => {
-        testimonialsContainer.scrollBy({ left: -300, behavior: 'smooth' });
-      });
-
-      scrollRightBtn.addEventListener('click', () => {
-        testimonialsContainer.scrollBy({ left: 300, behavior: 'smooth' });
-      });
-
-      testimonialsContainer.addEventListener('scroll', updateTestimonialsScroll);
-
-      feedbackForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const feedback = DOMPurify.sanitize(feedbackText.value);
-        if (feedback.trim()) {
-          alert('Thank you for your feedback!');
-          feedbackText.value = '';
-          gtag('event', 'feedback_submitted', {
-            'event_category': 'Engagement',
-            'event_label': 'Footer Feedback'
-          });
+    async function handleRedeem(e) {
+      if (!state.profile) {
+        showLoginModal();
+        return;
+      }
+      const button = e.currentTarget;
+      const reward = button.dataset.reward;
+      const points = parseInt(button.dataset.points, 10);
+      if (state.profile.xp < points) {
+        toast("You don't have enough XP for this reward yet.", 'info');
+        return;
+      }
+      const contact = window.prompt(`Redeem "${reward}" for ${points} XP?\n\nHow can we reach you to deliver it? (Telegram username or phone number)`);
+      if (contact === null) return;
+      if (contact.trim().length < 3) {
+        toast('Please enter a Telegram username or phone number so we can reach you.', 'error');
+        return;
+      }
+      await withBusy(button, '...', async () => {
+        try {
+          const remaining = await api.requestReward(reward, contact.trim());
+          state.profile.xp = remaining;
+          renderAuth();
+          toast(`Reward requested! We will contact you soon about your ${reward}. 🌱`);
+        } catch (err) {
+          toast(api.friendlyError(err), 'error');
         }
       });
     }
 
-    // Show login modal
+    // ---------------------------------------------------------------- auth UI
+    function renderAuth() {
+      const loggedIn = !!state.profile;
+      ['login-button', 'signup-button', 'mobile-login-button', 'mobile-signup-button']
+        .forEach(id => $(id).classList.toggle('hidden', loggedIn));
+      ['profile-button', 'logout-button', 'mobile-profile-button', 'mobile-logout-button', 'user-stats', 'mobile-user-stats']
+        .forEach(id => $(id).classList.toggle('hidden', !loggedIn));
+
+      $('try-challenge-button').textContent = loggedIn ? 'I Did This!' : 'Try Challenge';
+      $('save-challenge-button').textContent = loggedIn ? 'Save Challenge' : 'Save for Later';
+
+      if (loggedIn) {
+        const badge = state.profile.xp >= 100 ? ' <img src="badge.jpg" alt="Top Eco Warrior badge" class="badge-icon inline rounded-full">' : '';
+        const label = `${escapeHtml(state.profile.name)} · ${formatNumber(state.profile.xp)} XP${badge}`;
+        $('nav-user-name').innerHTML = label;
+        $('mobile-nav-user-name').innerHTML = label;
+      }
+      updateXP();
+    }
+
     function showLoginModal() {
-      authModal.classList.remove('opacity-0', 'pointer-events-none');
-      authModal.classList.add('opacity-100', 'pointer-events-auto', 'active');
-      loginModal.classList.remove('hidden');
-      signupModal.classList.add('hidden');
-      trapFocus(loginModal);
-      loginModal.querySelector('input').focus();
+      const modal = $('auth-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto', 'active');
+      $('login-modal').classList.remove('hidden');
+      $('signup-modal').classList.add('hidden');
+      trapFocus($('login-modal'));
+      $('login-modal').querySelector('input').focus();
     }
 
-    // Show signup modal
     function showSignupModal() {
-      authModal.classList.remove('opacity-0', 'pointer-events-none');
-      authModal.classList.add('opacity-100', 'pointer-events-auto', 'active');
-      signupModal.classList.remove('hidden');
-      loginModal.classList.add('hidden');
-      trapFocus(signupModal);
-      signupModal.querySelector('input').focus();
+      const modal = $('auth-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.classList.add('opacity-100', 'pointer-events-auto', 'active');
+      $('signup-modal').classList.remove('hidden');
+      $('login-modal').classList.add('hidden');
+      trapFocus($('signup-modal'));
+      $('signup-modal').querySelector('input').focus();
     }
 
-    // Close modal
-    function closeModal() {
-      authModal.classList.remove('opacity-100', 'pointer-events-auto', 'active');
-      authModal.classList.add('opacity-0', 'pointer-events-none');
+    function closeAuthModal() {
+      const modal = $('auth-modal');
+      modal.classList.remove('opacity-100', 'pointer-events-auto', 'active');
+      modal.classList.add('opacity-0', 'pointer-events-none');
     }
 
-    // Handle modal login
-    function handleModalLogin(e) {
+    const emailOk = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    async function handleLogin(e) {
       e.preventDefault();
-      const email = DOMPurify.sanitize(document.getElementById('modal-login-email').value);
-      const password = document.getElementById('modal-login-password').value;
-
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert('Please enter a valid email address.');
-        return;
-      }
-      if (!password || password.length < 8) {
-        alert('Password must be at least 8 characters long.');
-        return;
-      }
-
-      state.currentUser = {
-        name: "Demo User",
-        email: email,
-        joinDate: new Date(),
-        badge: getXP() >= 100 ? "topWarrior" : "none"
-      };
-
-      saveUser(state.currentUser);
-      state.isAuthenticated = true;
-      updateAuthUI();
-      displayUserNameWithBadge();
-      updateXP();
-      populateEcoWarriors();
-      closeModal();
-
-      setTimeout(() => {
-        alert(`Welcome back, ${state.currentUser.name}!`);
-      }, 300);
+      const email = $('modal-login-email').value.trim();
+      const password = $('modal-login-password').value;
+      if (!emailOk(email)) return toast('Please enter a valid email address.', 'error');
+      if (!password) return toast('Please enter your password.', 'error');
+      await withBusy($('login-submit'), 'Logging in...', async () => {
+        try {
+          await api.signIn(email, password);
+          await refreshProfile();
+          closeAuthModal();
+          $('modal-login-password').value = '';
+          toast(`Welcome back, ${state.profile ? state.profile.name : ''}! 🌱`);
+        } catch (err) {
+          toast(api.friendlyError(err), 'error', 6000);
+        }
+      });
     }
 
-    // Handle modal signup
-    function handleModalSignup(e) {
+    async function handleSignup(e) {
       e.preventDefault();
-      const name = DOMPurify.sanitize(document.getElementById('modal-signup-name').value);
-      const email = DOMPurify.sanitize(document.getElementById('modal-signup-email').value);
-      const password = document.getElementById('modal-signup-password').value;
-      const confirmPassword = document.getElementById('modal-signup-confirm-password').value;
+      const name = $('modal-signup-name').value.trim();
+      const email = $('modal-signup-email').value.trim();
+      const password = $('modal-signup-password').value;
+      const confirm = $('modal-signup-confirm-password').value;
+      if (name.length < 2) return toast('Please enter your name (at least 2 characters).', 'error');
+      if (!emailOk(email)) return toast('Please enter a valid email address.', 'error');
+      if (password.length < 8) return toast('Password must be at least 8 characters long.', 'error');
+      if (password !== confirm) return toast("Passwords don't match.", 'error');
+      if (!$('modal-accept-terms').checked) return toast('Please accept the Privacy Policy to continue.', 'error');
 
-      if (!name || name.trim().length < 2) {
-        alert('Please enter a valid name (at least 2 characters).');
-        return;
-      }
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        alert('Please enter a valid email address.');
-        return;
-      }
-      if (!password || password.length < 8) {
-        alert('Password must be at least 8 characters long.');
-        return;
-      }
-      if (password !== confirmPassword) {
-        alert("Passwords don't match!");
-        return;
-      }
-
-      state.currentUser = {
-        name: name,
-        email: email,
-        joinDate: new Date(),
-        badge: "none"
-      };
-
-      saveUser(state.currentUser);
-      state.isAuthenticated = true;
-      updateAuthUI();
-      displayUserNameWithBadge();
-      updateXP();
-      populateEcoWarriors();
-      closeModal();
-
-      setTimeout(() => {
-        alert(`Welcome to GreenPledge, ${name}!`);
-      }, 300);
+      await withBusy($('signup-submit'), 'Creating account...', async () => {
+        try {
+          const { needsConfirmation } = await api.signUp(name, email, password);
+          closeAuthModal();
+          ['modal-signup-password', 'modal-signup-confirm-password'].forEach(id => { $(id).value = ''; });
+          if (needsConfirmation) {
+            toast('Almost done! We sent you an email. Click the link in it to activate your account.', 'info', 9000);
+          } else {
+            await refreshProfile();
+            loadStats();
+            toast(`Welcome to GreenPledge, ${name}! 🌱`);
+          }
+        } catch (err) {
+          toast(api.friendlyError(err), 'error', 6000);
+        }
+      });
     }
 
-    // Handle logout
-    function handleLogout() {
-      state.currentUser = null;
-      state.isAuthenticated = false;
-      localStorage.removeItem('user');
-      updateAuthUI();
+    async function handleForgotPassword(e) {
+      e.preventDefault();
+      const email = ($('modal-login-email').value.trim()) || window.prompt('Enter the email you signed up with:') || '';
+      if (!emailOk(email.trim())) return toast('Type your email in the email box first.', 'info');
+      try {
+        await api.sendPasswordReset(email.trim());
+        toast('If that email has an account, a reset link is on its way.', 'info', 7000);
+      } catch (err) {
+        toast(api.friendlyError(err), 'error');
+      }
+    }
+
+    async function handlePasswordRecovery() {
+      const password = window.prompt('Choose a new password (at least 8 characters):');
+      if (!password) return;
+      if (password.length < 8) return toast('Password must be at least 8 characters.', 'error');
+      try {
+        await api.setNewPassword(password);
+        toast('Password updated. You are logged in. 🌱');
+      } catch (err) {
+        toast(api.friendlyError(err), 'error');
+      }
+    }
+
+    async function handleLogout() {
+      await api.signOut();
+      state.profile = null;
+      renderAuth();
+      toast('You have been logged out.', 'info');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // Update UI based on auth state
-    function updateAuthUI() {
-      if (state.isAuthenticated) {
-        loginButton.classList.add('hidden');
-        signupButton.classList.add('hidden');
-        mobileLoginButton.classList.add('hidden');
-        mobileSignupButton.classList.add('hidden');
-        profileButton.classList.remove('hidden');
-        logoutButton.classList.remove('hidden');
-        mobileProfileButton.classList.remove('hidden');
-        mobileLogoutButton.classList.remove('hidden');
-        tryChallengeButton.textContent = "I Did This!";
-        saveChallengeButton.textContent = "Save Challenge";
-        document.getElementById('user-stats').classList.remove('hidden');
-        document.getElementById('mobile-user-stats').classList.remove('hidden');
-      } else {
-        loginButton.classList.remove('hidden');
-        signupButton.classList.remove('hidden');
-        mobileLoginButton.classList.remove('hidden');
-        mobileSignupButton.classList.remove('hidden');
-        profileButton.classList.add('hidden');
-        logoutButton.classList.add('hidden');
-        mobileProfileButton.classList.add('hidden');
-        mobileLogoutButton.classList.add('hidden');
-        tryChallengeButton.textContent = "Try Challenge";
-        saveChallengeButton.textContent = "Save for Later";
-        document.getElementById('user-stats').classList.add('hidden');
-        document.getElementById('mobile-user-stats').classList.add('hidden');
+    // ---------------------------------------------------------------- footer forms
+    async function handleNewsletter() {
+      const email = $('newsletter-email').value.trim();
+      if (!emailOk(email)) return toast('Please enter a valid email address.', 'error');
+      try {
+        await api.subscribe(email);
+        $('newsletter-email').value = '';
+        toast('Subscribed! Thank you 🌱');
+      } catch (err) {
+        toast(api.friendlyError(err), 'error');
       }
     }
 
-    // Update scroll button states
-    function updateTestimonialsScroll() {
-      const scrollLeft = testimonialsContainer.scrollLeft;
-      const maxScroll = testimonialsContainer.scrollWidth - testimonialsContainer.clientWidth;
-
-      scrollLeftBtn.classList.toggle('disabled', scrollLeft <= 0);
-      scrollRightBtn.classList.toggle('disabled', scrollLeft >= maxScroll - 1);
+    async function handleFeedback(e) {
+      e.preventDefault();
+      const message = $('feedback-text').value.trim();
+      if (!message) return toast('Please write something first.', 'info');
+      await withBusy($('feedback-submit'), 'Sending...', async () => {
+        try {
+          await api.sendFeedback(message, state.profile ? state.profile.name : null);
+          $('feedback-text').value = '';
+          toast('Thank you for your feedback! 🌱');
+        } catch (err) {
+          toast(api.friendlyError(err), 'error');
+        }
+      });
     }
 
-    // Initialize the app
-    window.addEventListener('DOMContentLoaded', () => {
-      initApp();
-    });
+    // ---------------------------------------------------------------- helpers
+    function trapFocus(modal) {
+      if (modal.dataset.trapped) return;
+      modal.dataset.trapped = '1';
+      modal.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const items = [...modal.querySelectorAll('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])')]
+          .filter(el => el.offsetParent !== null);
+        if (!items.length) return;
+        const first = items[0], last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      });
+    }
+
+    function updateTestimonialsScroll() {
+      const box = $('testimonials-container');
+      const max = box.scrollWidth - box.clientWidth;
+      $('scroll-left').classList.toggle('disabled', box.scrollLeft <= 0);
+      $('scroll-right').classList.toggle('disabled', box.scrollLeft >= max - 1);
+      const scrollable = max > 1;
+      $('scroll-left').style.visibility = scrollable ? '' : 'hidden';
+      $('scroll-right').style.visibility = scrollable ? '' : 'hidden';
+    }
+
+    function requireLoginThen(action) {
+      if (!api.isConfigured) return toast('Accounts are not switched on yet.', 'info');
+      if (!state.profile) {
+        showLoginModal();
+        toast('Please log in first.', 'info');
+        return;
+      }
+      action();
+    }
+
+    function setupEventListeners() {
+      $('login-button').addEventListener('click', showLoginModal);
+      $('signup-button').addEventListener('click', showSignupModal);
+      $('mobile-login-button').addEventListener('click', showLoginModal);
+      $('mobile-signup-button').addEventListener('click', showSignupModal);
+      $('profile-button').addEventListener('click', () => { window.location.href = 'profile.html'; });
+      $('mobile-profile-button').addEventListener('click', () => { window.location.href = 'profile.html'; });
+      $('logout-button').addEventListener('click', handleLogout);
+      $('mobile-logout-button').addEventListener('click', handleLogout);
+
+      $('close-auth-modal').addEventListener('click', closeAuthModal);
+      $('close-auth-signup').addEventListener('click', closeAuthModal);
+      $('auth-modal').addEventListener('click', (e) => { if (e.target === $('auth-modal')) closeAuthModal(); });
+      $('show-modal-signup').addEventListener('click', (e) => { e.preventDefault(); showSignupModal(); });
+      $('show-modal-login').addEventListener('click', (e) => { e.preventDefault(); showLoginModal(); });
+      $('login-submit').addEventListener('click', handleLogin);
+      $('signup-submit').addEventListener('click', handleSignup);
+      $('forgot-password').addEventListener('click', handleForgotPassword);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if ($('auth-modal').classList.contains('active')) closeAuthModal();
+        if ($('photo-upload-modal').classList.contains('opacity-100')) closePhotoUploadModal();
+      });
+
+      $('cta-signup').addEventListener('click', () => {
+        if (state.profile) window.location.href = 'profile.html';
+        else showSignupModal();
+      });
+
+      $('try-challenge-button').addEventListener('click', () => requireLoginThen(showPhotoUploadModal));
+      $('save-challenge-button').addEventListener('click', handleSaveChallenge);
+      $('close-photo-upload-modal').addEventListener('click', closePhotoUploadModal);
+      $('cancel-photo').addEventListener('click', closePhotoUploadModal);
+      $('photo-upload-modal').addEventListener('click', (e) => { if (e.target === $('photo-upload-modal')) closePhotoUploadModal(); });
+      $('challenge-photo').addEventListener('change', handlePhotoChosen);
+      $('submit-photo').addEventListener('click', handleSubmitProof);
+
+      $('mobile-menu-toggle').addEventListener('click', () => $('mobile-menu').classList.toggle('translate-x-full'));
+      $('mobile-menu-close').addEventListener('click', () => $('mobile-menu').classList.add('translate-x-full'));
+
+      const nav = document.querySelector('nav');
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const target = $(link.dataset.target || '');
+          if (!target) return;
+          e.preventDefault();
+          window.scrollTo({ top: target.offsetTop - nav.offsetHeight, behavior: 'smooth' });
+          $('mobile-menu').classList.add('translate-x-full');
+        });
+      });
+
+      $('refresh-xp').addEventListener('click', refreshProfile);
+      document.querySelectorAll('.redeem-btn').forEach(b => b.addEventListener('click', handleRedeem));
+      $('newsletter-submit').addEventListener('click', handleNewsletter);
+      $('feedback-form').addEventListener('submit', handleFeedback);
+
+      $('scroll-left').addEventListener('click', () => $('testimonials-container').scrollBy({ left: -300, behavior: 'smooth' }));
+      $('scroll-right').addEventListener('click', () => $('testimonials-container').scrollBy({ left: 300, behavior: 'smooth' }));
+      $('testimonials-container').addEventListener('scroll', updateTestimonialsScroll);
+      window.addEventListener('resize', updateTestimonialsScroll);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
   </script>
 </body>
 </html>
